@@ -1,3 +1,9 @@
+## v0.3.1 (2026-12-14)
+
+### Fix
+
+- **podcast**: native Spanish voices for the Spanish podcast
+
 ## v0.3.0 (2026-12-14)
 
 ### Feat
