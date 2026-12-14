@@ -4,7 +4,7 @@ Study project: SPIFFE/SPIRE in an OT/IT architecture. Podcast + Docker PoC + blo
 
 ## Layout
 
-- `podcast/<lang>/` — script (`guio-<lang>.md`), `tts.py`, `report.json`, MP3 and the sentence
+- `podcast/tts.py <ca|es|en>` — one generator for every language. `podcast/<lang>/` — script (`guio-<lang>.md`), `report.json`, MP3 and the sentence
   cache (`cache/`, git-ignored). Catalan done; Spanish and English are future phases.
 - `podcast/tools/` — ChatGPT share fetch (`fetch.py`, curl_cffi), extraction (`extract.py`),
   UTMOS score (`score.py`, needs `vclib.py` in `VCLIB_DIR`).

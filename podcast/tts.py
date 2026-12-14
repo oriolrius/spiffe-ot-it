@@ -1,4 +1,4 @@
-"""Two-voice Catalan podcast via local VoiceStudio (OmniVoice). Usage: tts.py guio.md outdir"""
+"""Two-voice podcast via local VoiceStudio (OmniVoice). Usage: tts.py <ca|es|en> guio.md outdir"""
 import os, sys, re, json, hashlib, io, wave, subprocess, unicodedata, pathlib, difflib
 import numpy as np, requests
 
@@ -6,7 +6,7 @@ API = os.environ.get("VOICESTUDIO_URL", "http://127.0.0.1:3900")
 # VoiceStudio profile ids of the two voices (your own instance has other ids)
 VOICES = {"LAIA": os.environ.get("VOICE_LAIA", "a9d8d5cd"), "JORDI": os.environ.get("VOICE_JORDI", "373a221a")}
 SR = 24000
-PRON = [  # applied to TTS text only; ASR check uses the original text
+PRON_CA = [  # applied to TTS text only; ASR check uses the original text
     (r"\bSPIFFE ID\b", "[S P IH1 F IY0] [AY1 D IY1]"),
     (r"\bSPIFFE\b", "[S P IH1 F IY0]"), (r"\bspiffe\b", "[S P IH1 F IY0]"),
     (r"\bSPIRE\b", "[S P AY1 ER0]"), (r"\bSVID\b", "[EH1 S V IH0 D]"),
@@ -24,10 +24,27 @@ PRON = [  # applied to TTS text only; ASR check uses the original text
     (r"\bDMZ\b", "de ema zeta"), (r"\btoken\b", "tòquen"), (r"\bsocket\b", "sòquet"),
     (r"\bpod\b", "[P AA1 D]"), (r"\bPurdue\b", "[P ER0 D UW1]"), (r"\bModbus\b", "[M AA1 D B AH0 S]"),
 ]
+_EN_TERMS = PRON_CA[:15]  # English terms with CMU phonemes (SPIFFE ... Envoy)
+PRON_ES = _EN_TERMS + [
+    (r"\bCloud Native Computing Foundation\b", "[K L AW1 D] [N EY1 T IH0 V] [K AH0 M P Y UW1 T IH0 NG] [F AW0 N D EY1 SH AH0 N]"),
+    (r"\bWorkload API\b", "[W ER1 K L OW2 D] a pe i"), (r"\bAPIs\b", "a pe is"), (r"\bAPI\b", "a pe i"),
+    (r"\bMQTT\b", "eme cu te te"), (r"\bmTLS\b", "eme te ele ese"), (r"\bTLS\b", "te ele ese"),
+    (r"\bOPC UA\b", "o pe ce u a"), (r"\bPLC\b", "pe ele ce"), (r"\bOT\b", "o te"), (r"\bIT\b", "i te"),
+    (r"\bX\.509\b", "equis quinientos nueve"), (r"\bJWT\b", "jota uve doble te"), (r"\bTPM\b", "te pe eme"),
+    (r"\bDMZ\b", "de eme zeta"), (r"\bpod\b", "[P AA1 D]"), (r"\bPurdue\b", "[P ER0 D UW1]"), (r"\bModbus\b", "[M AA1 D B AH0 S]"),
+]
+PRON_EN = [
+    (r"\bSPIFFE\b", "[S P IH1 F IY0]"), (r"\bspiffe\b", "[S P IH1 F IY0]"), (r"\bSPIRE\b", "[S P AY1 ER0]"),
+    (r"\bSVIDs?\b", "[EH1 S V IH0 D]"), (r"\bX\.509\b", "X five oh nine"), (r"\bmTLS\b", "M T L S"),
+    (r"\bMQTT\b", "M Q T T"), (r"\bOPC UA\b", "O P C U A"), (r"\bPLCs\b", "P L Cs"), (r"\bPLC\b", "P L C"),
+    (r"\bOT\b", "O T"), (r"\bIT\b", "I T"), (r"\bJWT\b", "J W T"), (r"\bTPM\b", "T P M"),
+]
+LANGS = {"ca": ("Catalan", PRON_CA), "es": ("Spanish", PRON_ES), "en": ("English", PRON_EN)}
+LANG = "ca"
 PAUSE_SENT, PAUSE_TURN = 0.28, 0.55
 
 def tts_text(s):
-    for a, b in PRON: s = re.sub(a, b, s)
+    for a, b in LANGS[LANG][1]: s = re.sub(a, b, s)
     return s
 
 def norm(s):
@@ -40,12 +57,12 @@ def score(ref, hyp):
 
 def gen(text, voice, seed):
     r = requests.post(f"{API}/generate", files={k: (None, str(v)) for k, v in
-        dict(text=text, profile_id=voice, language="Catalan", seed=seed).items()}, timeout=600)
+        dict(text=text, profile_id=voice, language=LANGS[LANG][0], seed=seed).items()}, timeout=600)
     r.raise_for_status(); return r.content
 
 def asr(wav):
     r = requests.post(f"{API}/v1/audio/transcriptions", files={"file": ("a.wav", wav)},
-                      data={"language": "ca", "model": "whisper-1"}, timeout=300)
+                      data={"language": LANG, "model": "whisper-1"}, timeout=300)
     r.raise_for_status(); return r.json()["text"]
 
 def pcm(wav):
@@ -63,7 +80,7 @@ def main(script, out):
             if sents and len(sents[-1].split()) < 4: sents[-1] += " " + s
             else: sents.append(s)
         for si, s in enumerate(sents):
-            t = tts_text(s); key = hashlib.sha1(f"{who}|{t}".encode()).hexdigest()[:16]
+            t = tts_text(s); key = hashlib.sha1((f"{who}|{t}" if LANG == "ca" else f"{LANG}|{who}|{t}").encode()).hexdigest()[:16]
             f, meta = cache / f"{key}.wav", cache / f"{key}.json"
             if not f.exists():
                 best = None
@@ -89,9 +106,10 @@ def main(script, out):
     (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1))
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-af",
                     "highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "1",
-                    "-c:a", "libmp3lame", "-b:a", "192k", str(out / "podcast-spiffe-ot-it-ca.mp3")], check=True)
+                    "-c:a", "libmp3lame", "-b:a", "192k", str(out / f"podcast-spiffe-ot-it-{LANG}.mp3")], check=True)
     bad = [r for r in report if not r["ok"]]
     print(f"DONE {len(audio)/SR:.0f}s, {len(report)} sentences, {len(bad)} flagged")
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    LANG = sys.argv[1]; assert LANG in LANGS, LANG
+    main(*sys.argv[2:4])
