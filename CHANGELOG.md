@@ -1,3 +1,9 @@
+## v0.3.0 (2026-12-14)
+
+### Feat
+
+- **podcast**: Spanish and English podcast, one tts.py for all languages
+
 ## v0.2.0 (2026-12-14)
 
 ### Feat
