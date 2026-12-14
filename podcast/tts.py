@@ -4,7 +4,10 @@ import numpy as np, requests
 
 API = os.environ.get("VOICESTUDIO_URL", "http://127.0.0.1:3900")
 # VoiceStudio profile ids of the two voices (your own instance has other ids)
-VOICES = {"LAIA": os.environ.get("VOICE_LAIA", "a9d8d5cd"), "JORDI": os.environ.get("VOICE_JORDI", "373a221a")}
+# Per language: (VOICE_LAIA default, VOICE_JORDI default, num_step, min ASR score). Env vars VOICE_LAIA / VOICE_JORDI override.
+# ca/en: the Catalan voices (they sound good in English). es: native Spanish voices.
+CFG = {"ca": ("a9d8d5cd", "373a221a", None, 0.80), "en": ("a9d8d5cd", "373a221a", None, 0.80),
+       "es": ("9fb9f493", "989b6b3a", 32, 0.90)}
 SR = 24000
 PRON_CA = [  # applied to TTS text only; ASR check uses the original text
     (r"\bSPIFFE ID\b", "[S P IH1 F IY0] [AY1 D IY1]"),
@@ -41,10 +44,13 @@ PRON_EN = [
 ]
 LANGS = {"ca": ("Catalan", PRON_CA), "es": ("Spanish", PRON_ES), "en": ("English", PRON_EN)}
 LANG = "ca"
+def voices():
+    c = CFG[LANG]; return {"LAIA": os.environ.get("VOICE_LAIA", c[0]), "JORDI": os.environ.get("VOICE_JORDI", c[1])}
 PAUSE_SENT, PAUSE_TURN = 0.28, 0.55
 
 def tts_text(s):
     for a, b in LANGS[LANG][1]: s = re.sub(a, b, s)
+    if LANG == "es": s = s.replace(": ", ", ")  # OmniVoice drops the clause after a colon
     return s
 
 def norm(s):
@@ -57,7 +63,8 @@ def score(ref, hyp):
 
 def gen(text, voice, seed):
     r = requests.post(f"{API}/generate", files={k: (None, str(v)) for k, v in
-        dict(text=text, profile_id=voice, language=LANGS[LANG][0], seed=seed).items()}, timeout=600)
+        dict(text=text, profile_id=voice, language=LANGS[LANG][0], seed=seed,
+             **({"num_step": CFG[LANG][2]} if CFG[LANG][2] else {})).items()}, timeout=600)
     r.raise_for_status(); return r.content
 
 def asr(wav):
@@ -80,15 +87,15 @@ def main(script, out):
             if sents and len(sents[-1].split()) < 4: sents[-1] += " " + s
             else: sents.append(s)
         for si, s in enumerate(sents):
-            t = tts_text(s); key = hashlib.sha1((f"{who}|{t}" if LANG == "ca" else f"{LANG}|{who}|{t}").encode()).hexdigest()[:16]
+            t = tts_text(s); V = voices(); key = hashlib.sha1(({"ca": f"{who}|{t}", "en": f"{LANG}|{who}|{t}"}.get(LANG) or f"{LANG}|{V[who]}|{CFG[LANG][2]}|{who}|{t}").encode()).hexdigest()[:16]
             f, meta = cache / f"{key}.wav", cache / f"{key}.json"
             if not f.exists():
                 best = None
-                for seed in (11, 23, 37, 53):
-                    wav = gen(t, VOICES[who], seed); hyp = asr(wav); sc = score(s, hyp)
+                for seed in ((11, 23, 37, 53) if LANG != "es" else (11, 23, 37, 53, 71, 89)):
+                    wav = gen(t, V[who], seed); hyp = asr(wav); sc = score(s, hyp)
                     dur = len(pcm(wav)) / SR; wps = len(s.split()) / max(dur, 0.1)
                     rms = float(np.sqrt((pcm(wav) ** 2).mean()))
-                    ok = sc >= 0.80 and 1.2 <= wps <= 4.5 and rms > 0.01
+                    ok = sc >= CFG[LANG][3] and 1.2 <= wps <= 4.5 and rms > 0.01
                     if best is None or (ok, sc) > (best[0], best[1]): best = (ok, sc, wav, hyp, seed, dur)
                     if ok: break
                 f.write_bytes(best[2])
@@ -106,7 +113,7 @@ def main(script, out):
     (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1))
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-af",
                     "highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "1",
-                    "-c:a", "libmp3lame", "-b:a", "192k", str(out / f"podcast-spiffe-ot-it-{LANG}.mp3")], check=True)
+                    "-c:a", "libmp3lame", "-b:a", "160k", str(out / f"podcast-spiffe-ot-it-{LANG}.mp3")], check=True)
     bad = [r for r in report if not r["ok"]]
     print(f"DONE {len(audio)/SR:.0f}s, {len(report)} sentences, {len(bad)} flagged")
 
