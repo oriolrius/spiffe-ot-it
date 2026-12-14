@@ -1,0 +1,35 @@
+@startuml k8s
+!include puml-theme-oriolrius.puml
+title Part Kubernetes · k0s (CPD) · trust domain fabrica.example
+left to right direction
+actor "Operador\n(helm + kubectl)" as op
+file "values.yaml\n(Helm chart spire)" as values
+file "ClusterSPIFFEID\nfabrica-dades\n(1 objecte = tota la política)" as csid
+
+node "k0s: control plane + worker" as k0s {
+  component "kube-apiserver\nTokenReview" as api
+  package "ns spire-mgmt" as mgmt {
+    component "spire-server (StatefulSet)\n+ controller-manager" as srv
+    component "spire-agent (DaemonSet)\natestació k8s_psat" as agent
+    component "spiffe-csi-driver (DaemonSet)" as csi
+  }
+  package "ns dades (label fabrica.example/spiffe=enabled)" as dades {
+    queue "broker\nmosquitto + spiffe-helper\nSA broker" as broker
+    component "ingest ×1…5\nSA ingest" as ingest
+    component "dashboard\nSA dashboard" as dash
+  }
+  package "ns altres (sense label)" as altres {
+    component "intrus\nSA intrus" as intr
+  }
+}
+op --> values
+op --> csid
+values --> srv : helm install
+csid --> srv : el controller-manager\ncrea / esborra entrades
+agent --> srv : token de SA projectat\n(k8s_psat, sense join token)
+srv --> api : TokenReview\n(el token és vàlid?)
+csi --> agent : socket Workload API\ndins de cada pod
+ingest --> broker : MQTT mTLS (CN = SA)
+dash --> broker : lectura
+intr ..> agent : ✗ no identity issued
+@enduml

@@ -1,0 +1,164 @@
+
+━━ k00 · Kubernetes cluster (k0s, controller + worker in one container)
+$ docker run -d --name spiffe-k0s --hostname spiffe-k0s --privileged --cgroupns=host -v /sys/fs/cgroup:/sys/fs/cgroup:rw -v ~/lab/spiffe-ot-it/k8s/.k0s-data:/var/lib/k0s k0sproject/k0s:v1.37.4-k0s.0 k0s controller --enable-worker --no-taints --kubelet-extra-args=--eviction-hard=nodefs.available<1%,imagefs.available<1%,memory.available<100Mi --image-gc-high-threshold=99 --image-gc-low-threshold=98
+  ✅ k0s API up
+  ✅ node Ready
+$ kubectl get nodes -o wide
+NAME         STATUS   ROLES    AGE   VERSION       INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION                              CONTAINER-RUNTIME
+spiffe-k0s   Ready    <none>   26s   v1.37.4+k0s   10.222.0.6    <none>        Alpine Linux v3.24   6.18.58.1-microsoft-standard-WSL2 (amd64)   containerd://2.3.8
+# (lab: eviction limits lowered because the host disk is 94% full)
+# Load the PoC image into the node (no registry): docker save | ctr import
+  ✅ image spiffe-ot-it:base in the node
+
+step OK
+
+━━ k01 · SPIRE with the official Helm chart
+$ cat ~/lab/spiffe-ot-it/k8s/values.yaml
+# SPIRE Helm chart (spiffe/helm-charts-hardened, chart spire 0.31.1, SPIRE 1.16.0)
+global:
+  spire:
+    trustDomain: fabrica.example
+    clusterName: cpd-k0s
+    namespaces:
+      create: true
+spire-server:
+  caTTL: 48h
+  persistence: {type: emptyDir}   # lab: k0s has no default StorageClass. Production: a PVC (datastore + keys)
+  defaultX509SvidTTL: 1h
+  controllerManager:
+    className: fabrica          # our ClusterSPIFFEID objects carry spec.className: fabrica
+    identities:
+      clusterSPIFFEIDs:
+        default: {enabled: false}             # we write our own policy (manifests/20-clusterspiffeid.yaml)
+        oidc-discovery-provider: {enabled: false}
+        test-keys: {enabled: false}
+spiffe-csi-driver:
+  kubeletPath: /var/lib/k0s/kubelet   # k0s keeps the kubelet here, not in /var/lib/kubelet
+spiffe-oidc-discovery-provider:
+  enabled: false
+$ helm repo add spiffe https://spiffe.github.io/helm-charts-hardened/ --force-update
+$ helm upgrade --install spire-crds spiffe/spire-crds -n spire-mgmt --create-namespace --wait
+Release "spire-crds" does not exist. Installing it now.
+NAME: spire-crds
+LAST DEPLOYED: Mon Dec 14 18:32:32 2026
+NAMESPACE: spire-mgmt
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+$ helm upgrade --install spire spiffe/spire --version 0.31.1 -n spire-mgmt -f ~/lab/spiffe-ot-it/k8s/values.yaml --wait --timeout 6m
+Release "spire" does not exist. Installing it now.
+NAME: spire
+LAST DEPLOYED: Mon Dec 14 18:32:35 2026
+NAMESPACE: spire-mgmt
+STATUS: deployed
+REVISION: 1
+NOTES:
+Installed spire…
+
+Spire CR's will be handled only if className is set to "fabrica"
+$ kubectl get pods -n spire-mgmt
+NAME                            READY   STATUS     RESTARTS   AGE
+spire-agent-ns7zx               0/1     Init:0/1   0          78s
+spire-server-0                  2/2     Running    0          78s
+spire-spiffe-csi-driver-bzrpv   2/2     Running    0          78s
+$ kubectl get pods -n spire-system
+No resources found in spire-system namespace.
+# Node attestation: k8s_psat (the kubelet's projected service account token). No join token, no bundle copied by hand:
+  ✅ agent attested with k8s_psat
+$ spire-server agent list
+SPIFFE ID         : spiffe://fabrica.example/spire/agent/k8s_psat/cpd-k0s/80f1275f-86d4-47d3-af03-1922bb344064
+Attestation type  : k8s_psat
+
+step OK
+
+━━ k02 · Identity policy as code: namespaces + one ClusterSPIFFEID
+$ cat ~/lab/spiffe-ot-it/k8s/manifests/20-clusterspiffeid.yaml
+# THE whole identity policy of the cluster: one object instead of one `entry create` per workload.
+apiVersion: spire.spiffe.io/v1alpha1
+kind: ClusterSPIFFEID
+metadata:
+  name: fabrica-dades
+spec:
+  className: fabrica
+  spiffeIDTemplate: "spiffe://{{ .TrustDomain }}/cpd/ns/{{ .PodMeta.Namespace }}/sa/{{ .PodSpec.ServiceAccountName }}"
+  dnsNameTemplates: ["{{ .PodSpec.ServiceAccountName }}"]   # -> certificate CN -> mosquitto user name
+  namespaceSelector:
+    matchLabels: {fabrica.example/spiffe: enabled}
+  ttl: 2m
+$ kubectl apply -f ~/lab/spiffe-ot-it/k8s/manifests/10-namespaces.yaml -f ~/lab/spiffe-ot-it/k8s/manifests/20-clusterspiffeid.yaml
+namespace/dades created
+namespace/altres created
+clusterspiffeid.spire.spiffe.io/fabrica-dades created
+    registration entries now: 0
+
+step OK
+
+━━ k03 · Deploy broker, ingest, dashboard (dades) and intrus (altres)
+$ kubectl apply -f ~/lab/spiffe-ot-it/k8s/manifests/30-broker.yaml -f ~/lab/spiffe-ot-it/k8s/manifests/40-ingest.yaml -f ~/lab/spiffe-ot-it/k8s/manifests/41-dashboard.yaml -f ~/lab/spiffe-ot-it/k8s/manifests/42-intrus.yaml
+serviceaccount/broker created
+configmap/broker-conf created
+deployment.apps/broker created
+service/broker created
+serviceaccount/ingest created
+deployment.apps/ingest created
+serviceaccount/dashboard created
+deployment.apps/dashboard created
+serviceaccount/intrus created
+deployment.apps/intrus created
+  ✅ pods running
+# Entries created by the controller manager (nobody typed entry create):
+$ spire-server entry show
+SPIFFE ID               : spiffe://fabrica.example/cpd/ns/dades/sa/broker
+SPIFFE ID               : spiffe://fabrica.example/cpd/ns/dades/sa/dashboard
+SPIFFE ID               : spiffe://fabrica.example/cpd/ns/dades/sa/ingest
+  ✅ one entry per pod in dades (broker, ingest, dashboard)
+  ✅ dashboard pod has its SVID files
+$ kubectl -n dades exec deploy/dashboard -c app -- /bin/sh -c openssl x509 -in /run/svid/svid.pem -noout -subject -enddate -ext subjectAltName
+subject=C=US, O=SPIRE, CN=dashboard
+notAfter=Dec 14 17:36:16 2026 GMT
+X509v3 Subject Alternative Name: 
+    DNS:dashboard, URI:spiffe://fabrica.example/cpd/ns/dades/sa/dashboard
+
+step OK
+
+━━ k04 · mTLS, authorization, and a pod outside the policy
+$ kubectl -n dades exec deploy/dashboard -c app -- sh -c python3 /apps/mqtt_probe.py --host broker --mode mtls --certdir /run/svid --sub cpd/#
+OK   received cpd/linia3/kpi {"oee": 0.80}
+  ✅ dashboard receives ingest data over mTLS
+command terminated with exit code 1
+FAIL PUBACK Not authorized
+  ✅ dashboard (read-only) cannot publish: PUBACK Not authorized
+# intrus runs the same image and the same sidecar, but its namespace is not selected by the ClusterSPIFFEID:
+$ kubectl -n altres exec deploy/intrus -c app -- test -s /run/svid/svid.pem
+command terminated with exit code 1
+  ✅ intrus (namespace altres) gets no SVID
+$ kubectl -n altres logs deploy/intrus -c spiffe-helper --tail 2
+time="2026-12-14T17:34:33Z" level=error msg="Error while watching x509 context: rpc error: code = PermissionDenied desc = no identity issued" system=spiffe-helper
+time="2026-12-14T17:34:40Z" level=error msg="Error while watching x509 context: rpc error: code = PermissionDenied desc = no identity issued" system=spiffe-helper
+
+step OK
+
+━━ k05 · Scale ingest 1 -> 5 -> 1
+$ kubectl -n dades scale deploy/ingest --replicas 5
+deployment.apps/ingest scaled
+  ✅ 5 ingest pods Ready
+  ✅ 5 ingest entries created automatically
+  ✅ all 5 replicas have an SVID
+$ kubectl -n dades scale deploy/ingest --replicas 1
+deployment.apps/ingest scaled
+  ✅ entries of removed pods deleted automatically
+
+step OK
+
+━━ k06 · Rotation (ttl 2m in the ClusterSPIFFEID)
+    serial=7CD591AC8B07C690BE9117B8B098F1DD
+  ✅ dashboard SVID rotated
+serial=24176C9DDEB3C71F31489EB6FCF0F878
+notAfter=Dec 14 17:38:17 2026 GMT
+$ kubectl -n dades exec deploy/dashboard -c app -- sh -c python3 /apps/mqtt_probe.py --host broker --mode mtls --certdir /run/svid --sub cpd/#
+OK   received cpd/linia3/kpi {"oee": 0.80}
+  ✅ data still flows after rotation
+
+step OK
+
+ALL STEPS OK

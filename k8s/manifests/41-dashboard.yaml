@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: dashboard, namespace: dades}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: dashboard, namespace: dades}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: dashboard}}
+  template:
+    metadata: {labels: {app: dashboard}}
+    spec:
+      serviceAccountName: dashboard
+      containers:
+      - name: spiffe-helper
+        image: spiffe-ot-it:base
+        imagePullPolicy: Never
+        command: ["spiffe-helper", "-config", "/cfg/helper.conf"]
+        volumeMounts: [{name: spiffe, mountPath: /spiffe-workload-api, readOnly: true}, {name: svid, mountPath: /run/svid}, {name: cfg, mountPath: /cfg}]
+      - name: app
+        image: spiffe-ot-it:base
+        imagePullPolicy: Never
+        command: ["sh", "-c", "sleep infinity"]
+        volumeMounts: [{name: svid, mountPath: /run/svid}, {name: apps, mountPath: /apps}]
+      volumes:
+      - {name: spiffe, csi: {driver: csi.spiffe.io, readOnly: true}}
+      - {name: svid, emptyDir: {medium: Memory}}
+      - {name: cfg, configMap: {name: helper-conf}}
+      - {name: apps, configMap: {name: apps}}

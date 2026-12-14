@@ -1,0 +1,12 @@
+# THE whole identity policy of the cluster: one object instead of one `entry create` per workload.
+apiVersion: spire.spiffe.io/v1alpha1
+kind: ClusterSPIFFEID
+metadata:
+  name: fabrica-dades
+spec:
+  className: fabrica
+  spiffeIDTemplate: "spiffe://{{ .TrustDomain }}/cpd/ns/{{ .PodMeta.Namespace }}/sa/{{ .PodSpec.ServiceAccountName }}"
+  dnsNameTemplates: ["{{ .PodSpec.ServiceAccountName }}"]   # -> certificate CN -> mosquitto user name
+  namespaceSelector:
+    matchLabels: {fabrica.example/spiffe: enabled}
+  ttl: 2m

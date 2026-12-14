@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dades
+  labels: {fabrica.example/spiffe: enabled}     # only labelled namespaces get identities
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: altres                                  # no label: no identity

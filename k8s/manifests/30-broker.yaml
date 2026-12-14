@@ -1,0 +1,71 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: broker, namespace: dades}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: broker-conf, namespace: dades}
+data:
+  mosquitto.conf: |
+    per_listener_settings true
+    log_dest stdout
+    connection_messages true
+    listener 8883
+    allow_anonymous false
+    cafile /run/svid/bundle.pem
+    certfile /run/svid/svid.pem
+    keyfile /run/svid/svid_key.pem
+    require_certificate true
+    use_identity_as_username true
+    acl_file /cfg/acl
+  acl: |
+    user ingest
+    topic write cpd/#
+    user dashboard
+    topic read cpd/#
+  helper.conf: |
+    agent_address = "/spiffe-workload-api/spire-agent.sock"
+    cert_dir = "/run/svid"
+    svid_file_name = "svid.pem"
+    svid_key_file_name = "svid_key.pem"
+    svid_bundle_file_name = "bundle.pem"
+    daemon_mode = true
+    cmd = "pkill"
+    cmd_args = "-HUP -x mosquitto"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: broker, namespace: dades}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: broker}}
+  template:
+    metadata: {labels: {app: broker}}
+    spec:
+      serviceAccountName: broker
+      shareProcessNamespace: true          # spiffe-helper sends SIGHUP to mosquitto
+      securityContext: {runAsUser: 100, runAsGroup: 101, fsGroup: 101}
+      containers:
+      - name: spiffe-helper
+        image: spiffe-ot-it:base
+        imagePullPolicy: Never
+        command: ["spiffe-helper", "-config", "/cfg/helper.conf"]
+        volumeMounts: [{name: spiffe, mountPath: /spiffe-workload-api, readOnly: true}, {name: svid, mountPath: /run/svid}, {name: cfg, mountPath: /cfg}]
+      - name: mosquitto
+        image: spiffe-ot-it:base
+        imagePullPolicy: Never
+        command: ["sh", "-c", "until [ -s /run/svid/svid_key.pem ]; do sleep 1; done; exec mosquitto -c /cfg/mosquitto.conf"]
+        ports: [{containerPort: 8883}]
+        readinessProbe: {tcpSocket: {port: 8883}, periodSeconds: 2}   # Ready only when mosquitto listens
+        volumeMounts: [{name: svid, mountPath: /run/svid}, {name: cfg, mountPath: /cfg}]
+      volumes:
+      - {name: spiffe, csi: {driver: csi.spiffe.io, readOnly: true}}
+      - {name: svid, emptyDir: {medium: Memory}}
+      - {name: cfg, configMap: {name: broker-conf}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: broker, namespace: dades}
+spec:
+  selector: {app: broker}
+  ports: [{port: 8883, targetPort: 8883}]

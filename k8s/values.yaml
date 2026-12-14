@@ -1,0 +1,22 @@
+# SPIRE Helm chart (spiffe/helm-charts-hardened, chart spire 0.31.1, SPIRE 1.16.0)
+global:
+  spire:
+    trustDomain: fabrica.example
+    clusterName: cpd-k0s
+    namespaces:
+      create: true
+spire-server:
+  caTTL: 48h
+  persistence: {type: emptyDir}   # lab: k0s has no default StorageClass. Production: a PVC (datastore + keys)
+  defaultX509SvidTTL: 1h
+  controllerManager:
+    className: fabrica          # our ClusterSPIFFEID objects carry spec.className: fabrica
+    identities:
+      clusterSPIFFEIDs:
+        default: {enabled: false}             # we write our own policy (manifests/20-clusterspiffeid.yaml)
+        oidc-discovery-provider: {enabled: false}
+        test-keys: {enabled: false}
+spiffe-csi-driver:
+  kubeletPath: /var/lib/k0s/kubelet   # k0s keeps the kubelet here, not in /var/lib/kubelet
+spiffe-oidc-discovery-provider:
+  enabled: false

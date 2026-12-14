@@ -11,6 +11,9 @@ Study project: SPIFFE/SPIRE in an OT/IT architecture. Podcast + Docker PoC + blo
 - `poc/` — `compose.yml` (8 "hosts", 4 networks, no volumes), `image/Dockerfile` (one image),
   `conf/`, `apps/` (PLC sim, collector, MQTT probe), `steps/NN-*.sh` (manual runbook, each step
   prints its commands and checks results), `run-all.sh`, `run-all.log` (last full run).
+- `k8s/` — same IT side on k0s (one container): `values.yaml` (chart spiffe/spire 0.31.1),
+  `manifests/` (namespaces, one ClusterSPIFFEID, broker/ingest/dashboard/intrus), `steps/k0*.sh`,
+  `run-all.sh`, `run-all.log`. k0s data in `k8s/.k0s-data` (git-ignored, root-owned: `k99-down.sh` cleans it).
 - `diagrams/` — PlantUML + `puml-theme-oriolrius.puml` (extended for sequence participants and
   queues); `./render.sh` renders SVG + PNG through a PlantUML API server (`PLANTUML_API_BASE`, theme inlined).
 - `blog/` — post drafts (local only, git-ignored until the author validates them).
