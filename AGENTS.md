@@ -1,0 +1,29 @@
+# spiffe-ot-it — agent instructions
+
+Study project: SPIFFE/SPIRE in an OT/IT architecture. Podcast + Docker PoC + blog post.
+
+## Layout
+
+- `podcast/<lang>/` — script (`guio-<lang>.md`), `tts.py`, `report.json`, MP3 and the sentence
+  cache (`cache/`, git-ignored). Catalan done; Spanish and English are future phases.
+- `podcast/tools/` — ChatGPT share fetch (`fetch.py`, curl_cffi), extraction (`extract.py`),
+  UTMOS score (`score.py`, needs `vclib.py` in `VCLIB_DIR`).
+- `poc/` — `compose.yml` (8 "hosts", 4 networks, no volumes), `image/Dockerfile` (one image),
+  `conf/`, `apps/` (PLC sim, collector, MQTT probe), `steps/NN-*.sh` (manual runbook, each step
+  prints its commands and checks results), `run-all.sh`, `run-all.log` (last full run).
+- `diagrams/` — PlantUML + `puml-theme-oriolrius.puml` (extended for sequence participants and
+  queues); `./render.sh` renders SVG + PNG through a PlantUML API server (`PLANTUML_API_BASE`, theme inlined).
+- `blog/` — post drafts (local only, git-ignored until the author validates them).
+
+## Rules
+
+- PoC stays **manual**: plain CLI (`spire-server`, `spire-agent`, `spiffe-helper`, `mosquitto`),
+  no UI, no operator, no Helm. The point is to show the real effort.
+- Every PoC claim in the blog must come from `poc/run-all.log` or a step output. Re-run
+  `./run-all.sh` after changing anything in `poc/` and keep the log.
+- After any edit in `poc/apps` or `poc/conf`, run `chmod -R a+rX poc/apps poc/conf`
+  (container users read them through a bind mount).
+- Podcast voices: two VoiceStudio profiles (`VOICE_LAIA`, `VOICE_JORDI`) on a local VoiceStudio
+  (`VOICESTUDIO_URL`, default port 3900). See `podcast/README.md`.
+- Python on the host: always `uv run`.
+- Keep one image; run `steps/99-down.sh` after use.

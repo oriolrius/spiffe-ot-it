@@ -1,0 +1,9 @@
+# Authorization = our own decision. Identity comes from SPIRE (CN = DNS name of the entry).
+user linia3-collector
+topic write fabrica/martorell/linia3/#
+
+user linia4-collector
+topic write fabrica/martorell/linia4/#
+
+user historian-it
+topic read fabrica/martorell/#

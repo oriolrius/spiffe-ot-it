@@ -1,0 +1,1712 @@
+[
+ {
+  "who": "LAIA",
+  "text": "Hola, benvinguts. Avui parlem d'un tema que sembla molt de centre de dades, però que té molt de sentit a les plantes industrials: la identitat dels serveis.",
+  "tts": "Hola, benvinguts. Avui parlem d'un tema que sembla molt de centre de dades, però que té molt de sentit a les plantes industrials: la identitat dels serveis.",
+  "hyp": "Hola, benvinguts. Avui parlem d'un tema que sembla molt decentre de dades, però que té molt de sentit a les plantes industrials, la identitat dels serveis.",
+  "score": 0.945,
+  "ok": true,
+  "seed": 11,
+  "dur": 7.91
+ },
+ {
+  "who": "LAIA",
+  "text": "Com sap un servei que l'altre servei és qui diu ser?",
+  "tts": "Com sap un servei que l'altre servei és qui diu ser?",
+  "hyp": "Com sap un servei que l'altre servei és qui diu ser?",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.59
+ },
+ {
+  "who": "LAIA",
+  "text": "I ho farem amb SPIFFE i SPIRE.",
+  "tts": "I ho farem amb [S P IH1 F IY0] i [S P AY1 ER0].",
+  "hyp": "I ho farem amb Spiffy i Spire.",
+  "score": 0.857,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.74
+ },
+ {
+  "who": "LAIA",
+  "text": "Tinc amb mi en Jordi, arquitecte de seguretat, que ha treballat molts anys entre el món OT i el món IT.",
+  "tts": "Tinc amb mi en Jordi, arquitecte de seguretat, que ha treballat molts anys entre el món o te i el món i te.",
+  "hyp": "Tinc amb mi en Jordi, arquitecte de seguretat, que ha treballat molts anys entre el món OT i el món IT.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 5.3
+ },
+ {
+  "who": "LAIA",
+  "text": "Hola, Jordi.",
+  "tts": "Hola, Jordi.",
+  "hyp": "Hola, Jordi.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.16
+ },
+ {
+  "who": "JORDI",
+  "text": "Hola, Laia. Gràcies per convidar-me.",
+  "tts": "Hola, Laia. Gràcies per convidar-me.",
+  "hyp": "Hola Laia, gràcies per convidar-me.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.01
+ },
+ {
+  "who": "JORDI",
+  "text": "I sí, és un tema que a fàbrica sovint no es planteja, fins que un dia hi ha un problema seriós.",
+  "tts": "I sí, és un tema que a fàbrica sovint no es planteja, fins que un dia hi ha un problema seriós.",
+  "hyp": "I sí, és un tema que a fàbrica sovint no es planteja, fins que un dia hi ha un problema seriós.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 5.38
+ },
+ {
+  "who": "LAIA",
+  "text": "Comencem pel principi. Què és SPIFFE?",
+  "tts": "Comencem pel principi. Què és [S P IH1 F IY0]?",
+  "hyp": "Comencem pel principi. Què és PIFI?",
+  "score": 0.833,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.56
+ },
+ {
+  "who": "JORDI",
+  "text": "SPIFFE és un estàndard obert.",
+  "tts": "[S P IH1 F IY0] és un estàndard obert.",
+  "hyp": "SPIFI és un estàndard obert.",
+  "score": 0.8,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.9
+ },
+ {
+  "who": "JORDI",
+  "text": "El nom ve de l'anglès, i vol dir, més o menys, un marc d'identitat segura per a sistemes en producció, per a tothom.",
+  "tts": "El nom ve de l'anglès, i vol dir, més o menys, un marc d'identitat segura per a sistemes en producció, per a tothom.",
+  "hyp": "El nom ve de l'anglès i vol dir, més o menys, un marc d'identitat segura per a sistemes en producció per a tothom.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 6.48
+ },
+ {
+  "who": "JORDI",
+  "text": "És un projecte de la Cloud Native Computing Foundation, la mateixa fundació que cuida Kubernetes.",
+  "tts": "És un projecte de la [K L AW1 D] [N EY1 T IH0 V] [K AH0 M P Y UW1 T IH0 NG] [F AW0 N D EY1 SH AH0 N], la mateixa fundació que cuida [K UW2 B ER0 N EH1 T IY0 Z].",
+  "hyp": "És un projecte de la Cloud Native Computing Foundation, la mateixa fundació que cuida Kubernetes.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 5.97
+ },
+ {
+  "who": "JORDI",
+  "text": "I la idea és molt simple de dir: cada programa que corre, el que anomenem un workload, ha de tenir una identitat pròpia, verificable, i que es renova sola.",
+  "tts": "I la idea és molt simple de dir: cada programa que corre, el que anomenem un [W ER1 K L OW2 D], ha de tenir una identitat pròpia, verificable, i que es renova sola.",
+  "hyp": "I la idea és molt simple de dir, cada programa que corre, el que anomenem un workload, ha de tenir una identitat pròpia, verificable i que es renova sola.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 9.42
+ },
+ {
+  "who": "LAIA",
+  "text": "Un workload és un programa, doncs.",
+  "tts": "Un [W ER1 K L OW2 D] és un programa, doncs.",
+  "hyp": "Un workload és un programa, doncs.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 37,
+  "dur": 2.18
+ },
+ {
+  "who": "JORDI",
+  "text": "És un procés que fa una feina.",
+  "tts": "És un procés que fa una feina.",
+  "hyp": "És un procés que fa una feina.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.63
+ },
+ {
+  "who": "JORDI",
+  "text": "Pot ser un contenidor a Kubernetes, un servei a una màquina virtual, o un procés en un gateway industrial al costat d'una línia de producció.",
+  "tts": "Pot ser un contenidor a [K UW2 B ER0 N EH1 T IY0 Z], un servei a una màquina virtual, o un procés en un [G EY1 T W EY2] industrial al costat d'una línia de producció.",
+  "hyp": "Pot ser un contenidor a Kubernetes, un servei a una màquina virtual o un procés en un gateway industrial al costat d'una línia de producció.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 8.98
+ },
+ {
+  "who": "JORDI",
+  "text": "El que importa és que és programari, i que parla amb altres programes.",
+  "tts": "El que importa és que és programari, i que parla amb altres programes.",
+  "hyp": "El que importa és que és programari i que parla amb altres programes.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 3.98
+ },
+ {
+  "who": "LAIA",
+  "text": "I avui com s'identifiquen, aquests programes?",
+  "tts": "I avui com s'identifiquen, aquests programes?",
+  "hyp": "I avui com s'identifiquen aquests programes?",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.51
+ },
+ {
+  "who": "JORDI",
+  "text": "Massa sovint, amb secrets estàtics.",
+  "tts": "Massa sovint, amb secrets estàtics.",
+  "hyp": "massa sovint amb secrets estàtics.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.06
+ },
+ {
+  "who": "JORDI",
+  "text": "Una contrasenya en un fitxer de configuració.",
+  "tts": "Una contrasenya en un fitxer de configuració.",
+  "hyp": "Una contrassenya en un fitxer de configuració.",
+  "score": 0.857,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.5
+ },
+ {
+  "who": "JORDI",
+  "text": "Una clau d'API en una variable d'entorn.",
+  "tts": "Una clau d'a pe i en una variable d'entorn.",
+  "hyp": "una clau de P i en una variable d'entorn.",
+  "score": 0.737,
+  "ok": false,
+  "seed": 11,
+  "dur": 2.32
+ },
+ {
+  "who": "JORDI",
+  "text": "Un certificat que algú va fer a mà fa cinc anys i que caduca d'aquí a deu.",
+  "tts": "Un certificat que algú va fer a mà fa cinc anys i que caduca d'aquí a deu.",
+  "hyp": "Un certificat que algú va fer a mà fa 5 anys i que caduca d'aquí a 10.",
+  "score": 0.889,
+  "ok": true,
+  "seed": 11,
+  "dur": 3.9
+ },
+ {
+  "who": "JORDI",
+  "text": "I a les plantes encara és pitjor: hi ha usuaris compartits, la mateixa contrasenya a vint equips, i ningú sap qui la va posar.",
+  "tts": "I a les plantes encara és pitjor: hi ha usuaris compartits, la mateixa contrasenya a vint equips, i ningú sap qui la va posar.",
+  "hyp": "I a les plantes encara és pitjor. Hi ha usuaris compartits, la mateixa contrassenya a 20 equips. I ningú sap qui la va posar.",
+  "score": 0.917,
+  "ok": true,
+  "seed": 11,
+  "dur": 7.02
+ },
+ {
+  "who": "LAIA",
+  "text": "I el problema és que aquest secret es pot copiar.",
+  "tts": "I el problema és que aquest secret es pot copiar.",
+  "hyp": "i el problema és que aquest secret es pot copiar.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.48
+ },
+ {
+  "who": "JORDI",
+  "text": "Exacte. Si algú copia el secret, és el servei.",
+  "tts": "Exacte. Si algú copia el secret, és el servei.",
+  "hyp": "Exacte. Si algú copia el secret, és el servei.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.46
+ },
+ {
+  "who": "JORDI",
+  "text": "No hi ha cap diferència.",
+  "tts": "No hi ha cap diferència.",
+  "hyp": "No hi ha cap diferència.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.52
+ },
+ {
+  "who": "JORDI",
+  "text": "I com que no caduca, el pot fer servir mesos sense que ningú ho vegi.",
+  "tts": "I com que no caduca, el pot fer servir mesos sense que ningú ho vegi.",
+  "hyp": "I com que no caduca, el pot fer servir mesos sense que ningú ho vegi.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 3.63
+ },
+ {
+  "who": "JORDI",
+  "text": "SPIFFE canvia la pregunta.",
+  "tts": "[S P IH1 F IY0] canvia la pregunta.",
+  "hyp": "Spifi canvia la pregunta.",
+  "score": 0.75,
+  "ok": false,
+  "seed": 11,
+  "dur": 1.92
+ },
+ {
+  "who": "JORDI",
+  "text": "No preguntem: saps la contrasenya?",
+  "tts": "No preguntem: saps la contrasenya?",
+  "hyp": "No preguntem, saps la contrassenya?",
+  "score": 0.8,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.07
+ },
+ {
+  "who": "JORDI",
+  "text": "Preguntem: qui ets, on corres, i ho pot confirmar algú de confiança?",
+  "tts": "Preguntem: qui ets, on corres, i ho pot confirmar algú de confiança?",
+  "hyp": "Preguntem, qui ets, on corres i ho pot confirmar algú de confiança?",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 3.78
+ },
+ {
+  "who": "LAIA",
+  "text": "D'acord. Quines són les peces de l'estàndard?",
+  "tts": "D'acord. Quines són les peces de l'estàndard?",
+  "hyp": "D'acord, quines són les peces de l'estàndard?",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.36
+ },
+ {
+  "who": "JORDI",
+  "text": "N'hi ha tres de bàsiques.",
+  "tts": "N'hi ha tres de bàsiques.",
+  "hyp": "N'hi ha tres de bàsiques.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.4
+ },
+ {
+  "who": "JORDI",
+  "text": "La primera és l'identificador, el SPIFFE ID.",
+  "tts": "La primera és l'identificador, el [S P IH1 F IY0] [AY1 D IY1].",
+  "hyp": "La primera és l'identificador, el PIFI ID.",
+  "score": 0.875,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.63
+ },
+ {
+  "who": "JORDI",
+  "text": "És un text amb forma d'adreça.",
+  "tts": "És un text amb forma d'adreça.",
+  "hyp": "És un text en forma d'adreça.",
+  "score": 0.857,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.81
+ },
+ {
+  "who": "JORDI",
+  "text": "Comença per spiffe, dos punts, dues barres, després el domini de confiança, i després un camí.",
+  "tts": "Comença per [S P IH1 F IY0], dos punts, dues barres, després el domini de confiança, i després un camí.",
+  "hyp": "Comença per Spifi, dos punts, dues barres, després el domini de confiança i després un camí.",
+  "score": 0.938,
+  "ok": true,
+  "seed": 11,
+  "dur": 5.88
+ },
+ {
+  "who": "JORDI",
+  "text": "Per exemple: spiffe, barra, barra, fàbrica punt exemple, barra, planta de Martorell, barra, línia tres, barra, col·lector OPC UA.",
+  "tts": "Per exemple: [S P IH1 F IY0], barra, barra, fàbrica punt exemple, barra, planta de Martorell, barra, línia tres, barra, col·lector o pe ce u a.",
+  "hyp": "Per exemple, spifi barra barra fàbrica punt exemple barra planta de martorell barra línia 3 barra col·lector o PCUA.",
+  "score": 0.8,
+  "ok": true,
+  "seed": 11,
+  "dur": 8.36
+ },
+ {
+  "who": "LAIA",
+  "text": "Que es llegeix gairebé com una frase.",
+  "tts": "Que es llegeix gairebé com una frase.",
+  "hyp": "que es llegeix gairebé com una frase.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.85
+ },
+ {
+  "who": "JORDI",
+  "text": "Sí, i això és bo.",
+  "tts": "Sí, i això és bo.",
+  "hyp": "Sí, i això és bo.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.53
+ },
+ {
+  "who": "JORDI",
+  "text": "El domini de confiança, el trust domain, és la frontera d'administració: tot el que hi ha a dins confia en la mateixa autoritat.",
+  "tts": "El domini de confiança, el [T R AH1 S T] [D OW0 M EY1 N], és la frontera d'administració: tot el que hi ha a dins confia en la mateixa autoritat.",
+  "hyp": "El domini de confiança, el Trust Domain, és la frontera d'administració. Tot el que hi ha a dins confia en la mateixa autoritat.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 8.22
+ },
+ {
+  "who": "JORDI",
+  "text": "I el camí el decidim nosaltres.",
+  "tts": "I el camí el decidim nosaltres.",
+  "hyp": "i el camí el decidim nosaltres.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.85
+ },
+ {
+  "who": "JORDI",
+  "text": "Podem posar la planta, la línia, la funció del servei.",
+  "tts": "Podem posar la planta, la línia, la funció del servei.",
+  "hyp": "Podem posar la planta, la línia, la funció del servei.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 3.1
+ },
+ {
+  "who": "JORDI",
+  "text": "El que no hi hem de posar mai és una adreça IP, perquè la IP canvia i la identitat no.",
+  "tts": "El que no hi hem de posar mai és una adreça IP, perquè la IP canvia i la identitat no.",
+  "hyp": "El que no hi hem de posar mai és una adreça IP, perquè la IP canvia i la identitat no.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 4.77
+ },
+ {
+  "who": "LAIA",
+  "text": "Segona peça.",
+  "tts": "Segona peça.",
+  "hyp": "Segona peça.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 23,
+  "dur": 1.18
+ },
+ {
+  "who": "JORDI",
+  "text": "El document d'identitat, que es diu SVID.",
+  "tts": "El document d'identitat, que es diu [EH1 S V IH0 D].",
+  "hyp": "el document d'identitat que es diu ESBIT.",
+  "score": 0.875,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.47
+ },
+ {
+  "who": "JORDI",
+  "text": "N'hi ha de dos tipus.",
+  "tts": "N'hi ha de dos tipus.",
+  "hyp": "N'hi ha de dos tipus.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.21
+ },
+ {
+  "who": "JORDI",
+  "text": "El més habitual és un certificat X.509, com els de qualsevol web amb candau, però amb el SPIFFE ID escrit a dins.",
+  "tts": "El més habitual és un certificat ics cinc-cents nou, com els de qualsevol web amb candau, però amb el [S P IH1 F IY0] [AY1 D IY1] escrit a dins.",
+  "hyp": "El més habitual és un certificat X509, com els de qualsevol web amb candau, però amb el PIFI ID escrit a dins.",
+  "score": 0.889,
+  "ok": true,
+  "seed": 11,
+  "dur": 8.43
+ },
+ {
+  "who": "JORDI",
+  "text": "L'altre és un token JWT, útil quan no podem fer TLS de punta a punta, per exemple quan hi ha un balancejador de càrrega al mig.",
+  "tts": "L'altre és un tòquen jota dobleve te, útil quan no podem fer te ela essa de punta a punta, per exemple quan hi ha un balancejador de càrrega al mig.",
+  "hyp": "L'altre és un token JWT, útil quan no podem fer TLS de punta a punta, per exemple quan hi ha un balancejador de càrrega al mig.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 8.24
+ },
+ {
+  "who": "LAIA",
+  "text": "I la tercera?",
+  "tts": "I la tercera?",
+  "hyp": "I la tercera?",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 0.78
+ },
+ {
+  "who": "JORDI",
+  "text": "La tercera és la Workload API.",
+  "tts": "La tercera és la [W ER1 K L OW2 D] a pe i.",
+  "hyp": "La tercera és la Workload API.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.36
+ },
+ {
+  "who": "JORDI",
+  "text": "És una interfície local, normalment un socket a la mateixa màquina.",
+  "tts": "És una interfície local, normalment un sòquet a la mateixa màquina.",
+  "hyp": "És una interfície local, normalment un socket a la mateixa màquina.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 3.79
+ },
+ {
+  "who": "JORDI",
+  "text": "El servei hi demana: qui soc?",
+  "tts": "El servei hi demana: qui soc?",
+  "hyp": "El servei demana, qui sóc?",
+  "score": 0.909,
+  "ok": true,
+  "seed": 23,
+  "dur": 1.69
+ },
+ {
+  "who": "JORDI",
+  "text": "I rep el seu certificat, la seva clau privada, i el paquet de certificats de confiança, el trust bundle, per verificar els altres.",
+  "tts": "I rep el seu certificat, la seva clau privada, i el paquet de certificats de confiança, el [T R AH1 S T] [B AH1 N D AH0 L], per verificar els altres.",
+  "hyp": "i rep el seu certificat, la seva clau privada i el paquet de certificats de confiança al tros bòndol per verificar els altres.",
+  "score": 0.87,
+  "ok": true,
+  "seed": 11,
+  "dur": 8.39
+ },
+ {
+  "who": "JORDI",
+  "text": "I aquí ve el detall clau: el servei no presenta cap secret per demanar-ho.",
+  "tts": "I aquí ve el detall clau: el servei no presenta cap secret per demanar-ho.",
+  "hyp": "I aquí ve el detall clau. El servei no presenta cap secret per demanar-ho.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 4.13
+ },
+ {
+  "who": "LAIA",
+  "text": "Espera. Si no presenta cap secret, com sap el sistema que és ell?",
+  "tts": "Espera. Si no presenta cap secret, com sap el sistema que és ell?",
+  "hyp": "Espera, si no presenta cap secret com sap el sistema Casell?",
+  "score": 0.833,
+  "ok": true,
+  "seed": 11,
+  "dur": 3.53
+ },
+ {
+  "who": "JORDI",
+  "text": "Ho mira des de fora.",
+  "tts": "Ho mira des de fora.",
+  "hyp": "Ho mira des de fora.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.29
+ },
+ {
+  "who": "JORDI",
+  "text": "Això es diu atestació, i és el que fa SPIRE.",
+  "tts": "Això es diu atestació, i és el que fa [S P AY1 ER0].",
+  "hyp": "Això es diu atestació i és el que fa Spire.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.98
+ },
+ {
+  "who": "LAIA",
+  "text": "Doncs passem a SPIRE.",
+  "tts": "Doncs passem a [S P AY1 ER0].",
+  "hyp": "Doncs passem a Spire.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.44
+ },
+ {
+  "who": "JORDI",
+  "text": "SPIRE és la implementació de referència de SPIFFE, també de la mateixa fundació.",
+  "tts": "[S P AY1 ER0] és la implementació de referència de [S P IH1 F IY0], també de la mateixa fundació.",
+  "hyp": "SPIRE és la implementació de referència d'SPIFI, també de la mateixa Fundació.",
+  "score": 0.846,
+  "ok": true,
+  "seed": 11,
+  "dur": 5.45
+ },
+ {
+  "who": "JORDI",
+  "text": "Té dues parts. Un servidor central, que és l'autoritat que signa les identitats.",
+  "tts": "Té dues parts. Un servidor central, que és l'autoritat que signa les identitats.",
+  "hyp": "Té dues parts. Un servidor central, que és l'autoritat que signa les identitats.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 4.56
+ },
+ {
+  "who": "JORDI",
+  "text": "I un agent a cada màquina, que és el que parla amb els workloads locals.",
+  "tts": "I un agent a cada màquina, que és el que parla amb els [W ER1 K L OW2 D Z] locals.",
+  "hyp": "i un agent a cada màquina, que és el que parla amb els workloads locals.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 3.88
+ },
+ {
+  "who": "LAIA",
+  "text": "I l'atestació, com funciona?",
+  "tts": "I l'atestació, com funciona?",
+  "hyp": "i la tastació com funciona.",
+  "score": 0.6,
+  "ok": false,
+  "seed": 11,
+  "dur": 1.6
+ },
+ {
+  "who": "JORDI",
+  "text": "Es fa en dos nivells.",
+  "tts": "Es fa en dos nivells.",
+  "hyp": "Es fa en dos nivells.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 37,
+  "dur": 1.53
+ },
+ {
+  "who": "JORDI",
+  "text": "Primer, l'atestació del node.",
+  "tts": "Primer, l'atestació del node.",
+  "hyp": "Primer, l'atestació del NODA.",
+  "score": 0.8,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.59
+ },
+ {
+  "who": "JORDI",
+  "text": "Quan l'agent arrenca en un gateway nou, ha de demostrar al servidor que és un node legítim.",
+  "tts": "Quan l'agent arrenca en un [G EY1 T W EY2] nou, ha de demostrar al servidor que és un node legítim.",
+  "hyp": "Quan la gent arrenca en un gateway nou, ha de demostrar al servidor que és un node legítim.",
+  "score": 0.889,
+  "ok": true,
+  "seed": 11,
+  "dur": 5.31
+ },
+ {
+  "who": "JORDI",
+  "text": "Ho pot fer amb un token d'un sol ús, amb un certificat que ja porta l'equip de fàbrica, amb un xip TPM, o amb les dades del núvol si és una màquina virtual.",
+  "tts": "Ho pot fer amb un tòquen d'un sol ús, amb un certificat que ja porta l'equip de fàbrica, amb un xip te pe ema, o amb les dades del núvol si és una màquina virtual.",
+  "hyp": "Ho pot fer amb un tòquen d'un sol ús, amb un certificat que ja porta l'equip de fàbrica, amb un xip TPM o amb les dades del núvol si és una màquina virtual.",
+  "score": 0.971,
+  "ok": true,
+  "seed": 11,
+  "dur": 9.02
+ },
+ {
+  "who": "JORDI",
+  "text": "Si el servidor ho accepta, l'agent rep la seva pròpia identitat.",
+  "tts": "Si el servidor ho accepta, l'agent rep la seva pròpia identitat.",
+  "hyp": "Si el servidor ho accepta, la gent rep la seva pròpia identitat.",
+  "score": 0.833,
+  "ok": true,
+  "seed": 11,
+  "dur": 3.46
+ },
+ {
+  "who": "LAIA",
+  "text": "I el segon nivell?",
+  "tts": "I el segon nivell?",
+  "hyp": "I el segon nivell?",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.03
+ },
+ {
+  "who": "JORDI",
+  "text": "L'atestació del workload. Quan un procés demana una identitat pel socket local, l'agent pregunta al sistema operatiu qui és aquest procés.",
+  "tts": "L'atestació del [W ER1 K L OW2 D]. Quan un procés demana una identitat pel sòquet local, l'agent pregunta al sistema operatiu qui és aquest procés.",
+  "hyp": "L'atestació del workload. Quan un procés demana una identitat pel socket local, la gent pregunta al sistema operatiu qui és aquest procés.",
+  "score": 0.913,
+  "ok": true,
+  "seed": 11,
+  "dur": 8.56
+ },
+ {
+  "who": "JORDI",
+  "text": "Quin usuari l'executa, quin binari és, en quin contenidor corre, o a Kubernetes, quin pod i quin compte de servei té.",
+  "tts": "Quin usuari l'executa, quin binari és, en quin contenidor corre, o a [K UW2 B ER0 N EH1 T IY0 Z], quin [P AA1 D] i quin compte de servei té.",
+  "hyp": "Quin usuari l'executa, quin binari és, en quin contenidor corre o a Kubernetes, quin pot i quin compte de servei té.",
+  "score": 0.955,
+  "ok": true,
+  "seed": 11,
+  "dur": 7.86
+ },
+ {
+  "who": "JORDI",
+  "text": "Amb això fa una llista de característiques, que en diem selectors.",
+  "tts": "Amb això fa una llista de característiques, que en diem selectors.",
+  "hyp": "Amb això fa una llista de característiques que en diem selectors.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 3.67
+ },
+ {
+  "who": "LAIA",
+  "text": "I aquests selectors es comparen amb alguna cosa.",
+  "tts": "I aquests selectors es comparen amb alguna cosa.",
+  "hyp": "i aquests selectors es comparen amb alguna cosa.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.66
+ },
+ {
+  "who": "JORDI",
+  "text": "Amb les entrades de registre.",
+  "tts": "Amb les entrades de registre.",
+  "hyp": "amb les entrades de registre.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.65
+ },
+ {
+  "who": "JORDI",
+  "text": "L'administrador defineix al servidor regles del tipus: el procés que corre com a usuari col·lector, en aquest gateway concret, rep l'identificador del col·lector OPC UA de la línia tres.",
+  "tts": "L'administrador defineix al servidor regles del tipus: el procés que corre com a usuari col·lector, en aquest [G EY1 T W EY2] concret, rep l'identificador del col·lector o pe ce u a de la línia tres.",
+  "hyp": "L'administrador defineix al servidor regles del tipus. El procés que corre com a usuari col·lector, en aquest gateway concret, rep l'identificador del col·lector o PSU a de la línia 3.",
+  "score": 0.896,
+  "ok": true,
+  "seed": 11,
+  "dur": 11.81
+ },
+ {
+  "who": "JORDI",
+  "text": "Si els selectors coincideixen, l'agent li dona el certificat.",
+  "tts": "Si els selectors coincideixen, l'agent li dona el certificat.",
+  "hyp": "Si els selectors coincideixen, la gent li dona el certificat.",
+  "score": 0.8,
+  "ok": true,
+  "seed": 11,
+  "dur": 3.39
+ },
+ {
+  "who": "JORDI",
+  "text": "Si no, no rep res.",
+  "tts": "Si no, no rep res.",
+  "hyp": "Si no, no rep res.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.38
+ },
+ {
+  "who": "LAIA",
+  "text": "Per tant, no hi ha cap contrasenya instal·lada al gateway.",
+  "tts": "Per tant, no hi ha cap contrasenya instal·lada al [G EY1 T W EY2].",
+  "hyp": "Per tant, no hi ha cap contrassenya instal·lada al Gateway.",
+  "score": 0.909,
+  "ok": true,
+  "seed": 11,
+  "dur": 3.21
+ },
+ {
+  "who": "JORDI",
+  "text": "Cap. I a més, els certificats duren poc.",
+  "tts": "Cap. I a més, els certificats duren poc.",
+  "hyp": "Cap i a més, els certificats duren poc.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.17
+ },
+ {
+  "who": "JORDI",
+  "text": "Per defecte, una hora.",
+  "tts": "Per defecte, una hora.",
+  "hyp": "Per defecte, una hora.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.55
+ },
+ {
+  "who": "JORDI",
+  "text": "Abans que caduquin, l'agent els renova sol, i el servei rep el nou sense reiniciar.",
+  "tts": "Abans que caduquin, l'agent els renova sol, i el servei rep el nou sense reiniciar.",
+  "hyp": "Abans que caduquin, la gent el renova sol i el servei rep el nou sense reiniciar.",
+  "score": 0.812,
+  "ok": true,
+  "seed": 11,
+  "dur": 4.74
+ },
+ {
+  "who": "JORDI",
+  "text": "Si algú roba un certificat, li serveix poca estona.",
+  "tts": "Si algú roba un certificat, li serveix poca estona.",
+  "hyp": "Si algú roba un certificat, li serveix poca estona.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.94
+ },
+ {
+  "who": "LAIA",
+  "text": "Molt bé. Ara portem-ho a una planta.",
+  "tts": "Molt bé. Ara portem-ho a una planta.",
+  "hyp": "Molt bé, ara portem-ho a una planta.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.0
+ },
+ {
+  "who": "LAIA",
+  "text": "Fes-me un exemple real.",
+  "tts": "Fes-me un exemple real.",
+  "hyp": "Fes-me un exemple real.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.44
+ },
+ {
+  "who": "JORDI",
+  "text": "Imaginem una empresa amb tres plantes i un centre de dades corporatiu.",
+  "tts": "Imaginem una empresa amb tres plantes i un centre de dades corporatiu.",
+  "hyp": "Imaginem una empresa amb tres plantes i un centre de dades corporatiu.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 4.12
+ },
+ {
+  "who": "JORDI",
+  "text": "A cada línia hi ha PLC, que són els controladors que mouen la maquinària.",
+  "tts": "A cada línia hi ha pe ela ce, que són els controladors que mouen la maquinària.",
+  "hyp": "A cada línia hi ha PLC, que són els controladors que mouen la maquinària.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 4.34
+ },
+ {
+  "who": "JORDI",
+  "text": "Al costat hi ha un gateway industrial, un ordinador petit, que llegeix les dades dels PLC per OPC UA o per Modbus.",
+  "tts": "Al costat hi ha un [G EY1 T W EY2] industrial, un ordinador petit, que llegeix les dades dels pe ela ce per o pe ce u a o per [M AA1 D B AH0 S].",
+  "hyp": "Al costat hi ha un gateway industrial, un ordinador petit, que llegeix les dades dels PL, ser per OPC UA o per Modbus.",
+  "score": 0.933,
+  "ok": true,
+  "seed": 11,
+  "dur": 7.95
+ },
+ {
+  "who": "JORDI",
+  "text": "Aquest gateway envia les dades a un broker MQTT a la planta.",
+  "tts": "Aquest [G EY1 T W EY2] envia les dades a un [B R OW1 K ER0] ema cu te te a la planta.",
+  "hyp": "Aquest Gateway envia les dades a un bròquer MQTT a la planta.",
+  "score": 0.917,
+  "ok": true,
+  "seed": 11,
+  "dur": 4.24
+ },
+ {
+  "who": "JORDI",
+  "text": "I des d'allà, les dades pugen a una plataforma de dades al centre corporatiu, amb serveis a Kubernetes, una base de dades de sèries temporals, i APIs per a manteniment i qualitat.",
+  "tts": "I des d'allà, les dades pugen a una plataforma de dades al centre corporatiu, amb serveis a [K UW2 B ER0 N EH1 T IY0 Z], una base de dades de sèries temporals, i a pe is per a manteniment i qualitat.",
+  "hyp": "I des d'allà, les dades pugen a una plataforma de dades al centre corporatiu, amb serveis a Kubernetes, una base de dades de sèries temporals, i APIs per a manteniment i qualitat.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 11.5
+ },
+ {
+  "who": "LAIA",
+  "text": "L'arquitectura típica, amb els nivells del model Purdue.",
+  "tts": "L'arquitectura típica, amb els nivells del model [P ER0 D UW1].",
+  "hyp": "l'arquitectura típica amb els nivells del model perdut.",
+  "score": 0.889,
+  "ok": true,
+  "seed": 11,
+  "dur": 3.2
+ },
+ {
+  "who": "JORDI",
+  "text": "Exacte. Els nivells baixos, de control, a baix.",
+  "tts": "Exacte. Els nivells baixos, de control, a baix.",
+  "hyp": "Exacte, els nivells baixos de control a baix.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.68
+ },
+ {
+  "who": "JORDI",
+  "text": "La planta al mig.",
+  "tts": "La planta al mig.",
+  "hyp": "La planta al mig.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.16
+ },
+ {
+  "who": "JORDI",
+  "text": "Una DMZ industrial entre OT i IT.",
+  "tts": "Una de ema zeta industrial entre o te i i te.",
+  "hyp": "Una DMZ industrial entre OT i T.",
+  "score": 0.857,
+  "ok": true,
+  "seed": 37,
+  "dur": 2.43
+ },
+ {
+  "who": "JORDI",
+  "text": "I el món corporatiu a dalt.",
+  "tts": "I el món corporatiu a dalt.",
+  "hyp": "i el món corporatiu a dalt.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.75
+ },
+ {
+  "who": "JORDI",
+  "text": "I a cada salt hi ha una pregunta d'identitat.",
+  "tts": "I a cada salt hi ha una pregunta d'identitat.",
+  "hyp": "I a cada salt hi ha una pregunta d'identitat.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.44
+ },
+ {
+  "who": "LAIA",
+  "text": "I els PLC, tenen identitat SPIFFE?",
+  "tts": "I els pe ela ce, tenen identitat [S P IH1 F IY0]?",
+  "hyp": "i els PLC tenen identitats pifi.",
+  "score": 0.667,
+  "ok": false,
+  "seed": 11,
+  "dur": 2.56
+ },
+ {
+  "who": "JORDI",
+  "text": "Aquí cal ser molt clar, i és el punt més important de tot el capítol.",
+  "tts": "Aquí cal ser molt clar, i és el punt més important de tot el capítol.",
+  "hyp": "Aquí cal ser molt clar, i és el punt més important de tot el capítol.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 3.71
+ },
+ {
+  "who": "JORDI",
+  "text": "SPIFFE no identifica directament un PLC convencional.",
+  "tts": "[S P IH1 F IY0] no identifica directament un pe ela ce convencional.",
+  "hyp": "SPIFI no identifica directament un PLC convencional.",
+  "score": 0.857,
+  "ok": true,
+  "seed": 11,
+  "dur": 3.8
+ },
+ {
+  "who": "JORDI",
+  "text": "Un PLC no pot executar un agent SPIRE, ni parlar amb la Workload API.",
+  "tts": "Un pe ela ce no pot executar un agent [S P AY1 ER0], ni parlar amb la [W ER1 K L OW2 D] a pe i.",
+  "hyp": "Un PLC no pot executar un agent SPIRE, ni parlar amb la workload API.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 5.13
+ },
+ {
+  "who": "JORDI",
+  "text": "El que identifiquem són els workloads que parlen amb ell: el col·lector del gateway, el servei d'historial, l'aplicació de manteniment.",
+  "tts": "El que identifiquem són els [W ER1 K L OW2 D Z] que parlen amb ell: el col·lector del [G EY1 T W EY2], el servei d'historial, l'aplicació de manteniment.",
+  "hyp": "El que identifiquem són els workloads que parlen amb ell. El col·lector del Gateway, el servei d'historial, l'aplicació de manteniment.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 8.77
+ },
+ {
+  "who": "LAIA",
+  "text": "I com es protegeix el tram entre el gateway i el PLC?",
+  "tts": "I com es protegeix el tram entre el [G EY1 T W EY2] i el pe ela ce?",
+  "hyp": "I com es protegeix el tram entre el Gateway i el PLC?",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 3.67
+ },
+ {
+  "who": "JORDI",
+  "text": "Amb el que ofereixi el protocol industrial.",
+  "tts": "Amb el que ofereixi el protocol industrial.",
+  "hyp": "amb el que ofereixi el protocol industrial.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.31
+ },
+ {
+  "who": "JORDI",
+  "text": "OPC UA, per exemple, té els seus propis certificats d'aplicació i els seus modes de seguretat.",
+  "tts": "o pe ce u a, per exemple, té els seus propis certificats d'aplicació i els seus modes de seguretat.",
+  "hyp": "OPC1A, per exemple, té els seus propis certificats d'aplicació i els seus modes de seguretat.",
+  "score": 0.909,
+  "ok": true,
+  "seed": 11,
+  "dur": 5.59
+ },
+ {
+  "who": "JORDI",
+  "text": "A més, segmentació de xarxa: el PLC només ha d'acceptar connexions del seu gateway.",
+  "tts": "A més, segmentació de xarxa: el pe ela ce només ha d'acceptar connexions del seu [G EY1 T W EY2].",
+  "hyp": "A més, segmentació de xarxa. El PLC només ha d'acceptar connexions del seu Gateway.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 5.49
+ },
+ {
+  "who": "JORDI",
+  "text": "Llavors el gateway fa de frontera.",
+  "tts": "Llavors el [G EY1 T W EY2] fa de frontera.",
+  "hyp": "Llavors, el Gateway fa de frontera.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.25
+ },
+ {
+  "who": "JORDI",
+  "text": "A baix, seguretat industrial clàssica.",
+  "tts": "A baix, seguretat industrial clàssica.",
+  "hyp": "A baix, seguretat industrial clàssic.",
+  "score": 0.8,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.16
+ },
+ {
+  "who": "JORDI",
+  "text": "A dalt, identitat SPIFFE.",
+  "tts": "A dalt, identitat [S P IH1 F IY0].",
+  "hyp": "Adal, identitat espifi.",
+  "score": 0.286,
+  "ok": false,
+  "seed": 37,
+  "dur": 1.75
+ },
+ {
+  "who": "LAIA",
+  "text": "Entesos. I del gateway cap amunt?",
+  "tts": "Entesos. I del [G EY1 T W EY2] cap amunt?",
+  "hyp": "Entesos. I del Gateway cap amunt?",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.9
+ },
+ {
+  "who": "JORDI",
+  "text": "Aquí SPIFFE llueix. El col·lector del gateway té el seu certificat de curta durada.",
+  "tts": "Aquí [S P IH1 F IY0] llueix. El col·lector del [G EY1 T W EY2] té el seu certificat de curta durada.",
+  "hyp": "Aquí Spifi llueix. El col·lector del Gateway té el seu certificat de curta durada.",
+  "score": 0.933,
+  "ok": true,
+  "seed": 11,
+  "dur": 5.65
+ },
+ {
+  "who": "JORDI",
+  "text": "Quan es connecta al broker MQTT, fan TLS mutu, el que anomenem mTLS.",
+  "tts": "Quan es connecta al [B R OW1 K ER0] ema cu te te, fan te ela essa mutu, el que anomenem ema te ela essa.",
+  "hyp": "Quan es connecta al bròquer MQTT, fan TLS mutu, el que anomenem MTLS.",
+  "score": 0.923,
+  "ok": true,
+  "seed": 11,
+  "dur": 5.87
+ },
+ {
+  "who": "JORDI",
+  "text": "Tots dos presenten certificat, tots dos verifiquen l'altre amb el trust bundle.",
+  "tts": "Tots dos presenten certificat, tots dos verifiquen l'altre amb el [T R AH1 S T] [B AH1 N D AH0 L].",
+  "hyp": "Tots dos presenten certificat. Tots dos verifiquen l'altre amb el Trust Bundle.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 4.67
+ },
+ {
+  "who": "JORDI",
+  "text": "El broker sap que parla amb el col·lector de la línia tres de Martorell, i el col·lector sap que parla amb el broker de veritat, i no amb un impostor a la xarxa.",
+  "tts": "El [B R OW1 K ER0] sap que parla amb el col·lector de la línia tres de Martorell, i el col·lector sap que parla amb el [B R OW1 K ER0] de veritat, i no amb un impostor a la xarxa.",
+  "hyp": "El bròquer sap que parla amb el col·lector de la línia 3 de Martorell i el col·lector sap que parla amb el bròquer de veritat i no amb un impostor a la xarxa.",
+  "score": 0.914,
+  "ok": true,
+  "seed": 11,
+  "dur": 8.43
+ },
+ {
+  "who": "LAIA",
+  "text": "I tots els brokers entenen aquests certificats?",
+  "tts": "I tots els [B R OW1 K ER0 Z] entenen aquests certificats?",
+  "hyp": "I tots els bròkers en tenen aquests certificats?",
+  "score": 0.8,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.36
+ },
+ {
+  "who": "JORDI",
+  "text": "Tots entenen TLS mutu.",
+  "tts": "Tots entenen te ela essa mutu.",
+  "hyp": "Tots entenen TLS mutu.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.75
+ },
+ {
+  "who": "JORDI",
+  "text": "Però no tots saben llegir el SPIFFE ID, que va en un camp concret del certificat.",
+  "tts": "Però no tots saben llegir el [S P IH1 F IY0] [AY1 D IY1], que va en un camp concret del certificat.",
+  "hyp": "Però no tots saben llegir els PIFI ID, que va en un camp concret del certificat.",
+  "score": 0.875,
+  "ok": true,
+  "seed": 23,
+  "dur": 5.48
+ },
+ {
+  "who": "JORDI",
+  "text": "Alguns llegeixen només el nom comú.",
+  "tts": "Alguns llegeixen només el nom comú.",
+  "hyp": "Alguns llegeixen només el nom comú.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.98
+ },
+ {
+  "who": "JORDI",
+  "text": "En aquests casos, posem un proxy davant, per exemple Envoy, que sí que l'entén, i que rep els certificats de SPIRE automàticament.",
+  "tts": "En aquests casos, posem un proxy davant, per exemple [EH1 N V OY0], que sí que l'entén, i que rep els certificats de [S P AY1 ER0] automàticament.",
+  "hyp": "En aquests casos, posem un proxy davant, per exemple Envoy, que sí que l'entén i que rep els certificats d'Spire automàticament.",
+  "score": 0.957,
+  "ok": true,
+  "seed": 11,
+  "dur": 8.32
+ },
+ {
+  "who": "JORDI",
+  "text": "El servei de darrere ni se n'assabenta.",
+  "tts": "El servei de darrere ni se n'assabenta.",
+  "hyp": "El servei de darrere ni se n'assabenta.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.17
+ },
+ {
+  "who": "LAIA",
+  "text": "I cap al centre corporatiu?",
+  "tts": "I cap al centre corporatiu?",
+  "hyp": "i cap al centre corporatiu?",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.62
+ },
+ {
+  "who": "JORDI",
+  "text": "El mateix patró. El servei que reenvia les dades de la planta al núvol, o al centre de dades, s'autentica amb el seu SVID.",
+  "tts": "El mateix patró. El servei que reenvia les dades de la planta al núvol, o al centre de dades, s'autentica amb el seu [EH1 S V IH0 D].",
+  "hyp": "El mateix patró, el servei que reenvia les dades de la planta al núvol o al centre de dades s'autentica amb el seu esbit.",
+  "score": 0.96,
+  "ok": true,
+  "seed": 11,
+  "dur": 7.56
+ },
+ {
+  "who": "JORDI",
+  "text": "A Kubernetes, l'agent SPIRE corre a cada node, i cada pod rep la seva identitat segons el seu espai de noms i el seu compte de servei.",
+  "tts": "A [K UW2 B ER0 N EH1 T IY0 Z], l'agent [S P AY1 ER0] corre a cada node, i cada [P AA1 D] rep la seva identitat segons el seu espai de noms i el seu compte de servei.",
+  "hyp": "A Kubernetes, l'agent Spire corre a cada noda i cada pot rep la seva identitat segons el seu espai de noms i el seu compte de servei.",
+  "score": 0.929,
+  "ok": true,
+  "seed": 11,
+  "dur": 9.23
+ },
+ {
+  "who": "JORDI",
+  "text": "Ja no cal repartir contrasenyes de base de dades amb fitxers.",
+  "tts": "Ja no cal repartir contrasenyes de base de dades amb fitxers.",
+  "hyp": "Ja no cal repartir contrasenyes de base de dades en fitxers.",
+  "score": 0.909,
+  "ok": true,
+  "seed": 11,
+  "dur": 3.44
+ },
+ {
+  "who": "LAIA",
+  "text": "Ara, una cosa que sovint es barreja.",
+  "tts": "Ara, una cosa que sovint es barreja.",
+  "hyp": "Ara una cosa que sovint es barreja.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.86
+ },
+ {
+  "who": "LAIA",
+  "text": "Identitat, autenticació, autorització. Són el mateix?",
+  "tts": "Identitat, autenticació, autorització. Són el mateix?",
+  "hyp": "Identitat, Autenticació, Autorització són el mateix?",
+  "score": 1.0,
+  "ok": true,
+  "seed": 23,
+  "dur": 3.06
+ },
+ {
+  "who": "JORDI",
+  "text": "No, i és un error molt comú.",
+  "tts": "No, i és un error molt comú.",
+  "hyp": "No, i és un error molt comú.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.67
+ },
+ {
+  "who": "JORDI",
+  "text": "La identitat és qui ets: el SPIFFE ID.",
+  "tts": "La identitat és qui ets: el [S P IH1 F IY0] [AY1 D IY1].",
+  "hyp": "La identitat és qui ets, els PIFI ID.",
+  "score": 0.75,
+  "ok": false,
+  "seed": 11,
+  "dur": 2.93
+ },
+ {
+  "who": "JORDI",
+  "text": "L'autenticació és demostrar-ho en una connexió concreta: el TLS mutu amb el certificat.",
+  "tts": "L'autenticació és demostrar-ho en una connexió concreta: el te ela essa mutu amb el certificat.",
+  "hyp": "L'autenticació és demostrar-ho en una connexió concreta, el TLS mutu amb el certificat.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 5.54
+ },
+ {
+  "who": "JORDI",
+  "text": "I l'autorització és què pots fer: llegir aquest tema MQTT, escriure en aquesta taula, o cridar aquesta API.",
+  "tts": "I l'autorització és què pots fer: llegir aquest tema ema cu te te, escriure en aquesta taula, o cridar aquesta a pe i.",
+  "hyp": "I l'autorització és què pots fer. Llegir aquest tema MQTT, escriure en aquesta taula o cridar aquesta API.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 6.61
+ },
+ {
+  "who": "JORDI",
+  "text": "SPIFFE et dona les dues primeres.",
+  "tts": "[S P IH1 F IY0] et dona les dues primeres.",
+  "hyp": "Spiffy et dóna les dues primeres.",
+  "score": 0.833,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.66
+ },
+ {
+  "who": "JORDI",
+  "text": "La tercera l'has de decidir tu.",
+  "tts": "La tercera l'has de decidir tu.",
+  "hyp": "La tercera l'has de decidir tu.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.72
+ },
+ {
+  "who": "LAIA",
+  "text": "Amb un exemple.",
+  "tts": "Amb un exemple.",
+  "hyp": "Amb un exemple.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 0.88
+ },
+ {
+  "who": "JORDI",
+  "text": "El col·lector de la línia tres pot publicar als temes de la línia tres, i prou.",
+  "tts": "El col·lector de la línia tres pot publicar als temes de la línia tres, i prou.",
+  "hyp": "El col·lector de la línia 3 pot publicar els temes de la línia 3. I prou.",
+  "score": 0.824,
+  "ok": true,
+  "seed": 11,
+  "dur": 4.22
+ },
+ {
+  "who": "JORDI",
+  "text": "No pot llegir els de la línia quatre, ni pot enviar ordres cap avall.",
+  "tts": "No pot llegir els de la línia quatre, ni pot enviar ordres cap avall.",
+  "hyp": "No pot llegir els de la línia 4, ni pot enviar ordres cap avall.",
+  "score": 0.929,
+  "ok": true,
+  "seed": 11,
+  "dur": 3.86
+ },
+ {
+  "who": "JORDI",
+  "text": "El servei de manteniment pot llegir de totes les línies, però no escriure.",
+  "tts": "El servei de manteniment pot llegir de totes les línies, però no escriure.",
+  "hyp": "El servei de manteniment pot llegir de totes les línies, però no escriure.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 3.97
+ },
+ {
+  "who": "JORDI",
+  "text": "Aquestes regles van al broker, al proxy, o en un motor de polítiques.",
+  "tts": "Aquestes regles van al [B R OW1 K ER0], al proxy, o en un motor de polítiques.",
+  "hyp": "Aquestes regles van al broker, al proxy o en un motor de polítiques.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 4.32
+ },
+ {
+  "who": "JORDI",
+  "text": "I el millor és que les regles parlen d'identitats, no d'adreces IP.",
+  "tts": "I el millor és que les regles parlen d'identitats, no d'adreces IP.",
+  "hyp": "I el millor és que les regles parlen d'identitats, no d'adreces IP.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 3.78
+ },
+ {
+  "who": "LAIA",
+  "text": "I això és molt important a OT, on escriure pot voler dir moure una màquina.",
+  "tts": "I això és molt important a o te, on escriure pot voler dir moure una màquina.",
+  "hyp": "I això és molt important a OT, on escriure pot voler dir moure una màquina.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 3.92
+ },
+ {
+  "who": "JORDI",
+  "text": "Exactament. Llegir dades és una cosa.",
+  "tts": "Exactament. Llegir dades és una cosa.",
+  "hyp": "Exactament. Llegir dades és una cosa.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.97
+ },
+ {
+  "who": "JORDI",
+  "text": "Canviar una consigna d'un PLC és una altra de molt diferent.",
+  "tts": "Canviar una consigna d'un pe ela ce és una altra de molt diferent.",
+  "hyp": "Canviar una consigna d'un PL s'és una altra de molt diferent.",
+  "score": 0.88,
+  "ok": true,
+  "seed": 11,
+  "dur": 3.87
+ },
+ {
+  "who": "JORDI",
+  "text": "Jo separaria sempre els serveis que llegeixen dels que poden escriure, amb identitats diferents i regles molt estrictes per als segons.",
+  "tts": "Jo separaria sempre els serveis que llegeixen dels que poden escriure, amb identitats diferents i regles molt estrictes per als segons.",
+  "hyp": "Jo separaria sempre els serveis que llegeixen dels que poden escriure, amb identitats diferents i regles molt estrictes per als segons.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 7.58
+ },
+ {
+  "who": "LAIA",
+  "text": "Parlem del cas difícil.",
+  "tts": "Parlem del cas difícil.",
+  "hyp": "Parlem del cas difícil.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.74
+ },
+ {
+  "who": "LAIA",
+  "text": "Què passa quan una planta perd la connexió amb el centre corporatiu?",
+  "tts": "Què passa quan una planta perd la connexió amb el centre corporatiu?",
+  "hyp": "Què passa quan una planta perd la connexió amb el centre corporatiu?",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 3.2
+ },
+ {
+  "who": "JORDI",
+  "text": "És la pregunta que sempre surt, i amb raó.",
+  "tts": "És la pregunta que sempre surt, i amb raó.",
+  "hyp": "És la pregunta que sempre surt, i amb raó.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.3
+ },
+ {
+  "who": "JORDI",
+  "text": "Les plantes no poden parar perquè cau l'enllaç.",
+  "tts": "Les plantes no poden parar perquè cau l'enllaç.",
+  "hyp": "Les plantes no poden parar perquè cau l'enllaç.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.68
+ },
+ {
+  "who": "JORDI",
+  "text": "Si tenim un únic servidor SPIRE al centre de dades, l'agent de la planta guarda els certificats que ja té, i els continua servint.",
+  "tts": "Si tenim un únic servidor [S P AY1 ER0] al centre de dades, l'agent de la planta guarda els certificats que ja té, i els continua servint.",
+  "hyp": "Si tenim un únic servidor Spire al centre de dades, la gent de la planta guarda els certificats que ja té i els continua servint.",
+  "score": 0.92,
+  "ok": true,
+  "seed": 11,
+  "dur": 7.64
+ },
+ {
+  "who": "JORDI",
+  "text": "Però no en pot obtenir de nous.",
+  "tts": "Però no en pot obtenir de nous.",
+  "hyp": "però no hem pot obtenir de nous.",
+  "score": 0.857,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.69
+ },
+ {
+  "who": "JORDI",
+  "text": "Quan arriba la caducitat, els serveis es queden sense identitat vàlida.",
+  "tts": "Quan arriba la caducitat, els serveis es queden sense identitat vàlida.",
+  "hyp": "Quan arriba la caducitat, els serveis es queden sense identitat vàlida.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 4.11
+ },
+ {
+  "who": "LAIA",
+  "text": "I amb certificats d'una hora, això és poc marge.",
+  "tts": "I amb certificats d'una hora, això és poc marge.",
+  "hyp": "I amb certificats d'una hora, això és poc marge.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.38
+ },
+ {
+  "who": "JORDI",
+  "text": "Molt poc. Per això, a la indústria, el disseny habitual és posar un servidor SPIRE a cada planta.",
+  "tts": "Molt poc. Per això, a la indústria, el disseny habitual és posar un servidor [S P AY1 ER0] a cada planta.",
+  "hyp": "Molt poc. Per això, a la indústria, el disseny habitual és posar un servidor Spire a cada planta.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 5.95
+ },
+ {
+  "who": "JORDI",
+  "text": "SPIRE ho permet amb una topologia niada: el servidor de la planta rep la seva autoritat del servidor central, i signa les identitats locals.",
+  "tts": "[S P AY1 ER0] ho permet amb una topologia niada: el servidor de la planta rep la seva autoritat del servidor central, i signa les identitats locals.",
+  "hyp": "Spire ho permet amb una topologia niada. El servidor de la planta rep la seva autoritat del servidor central i signa les identitats locals.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 8.97
+ },
+ {
+  "who": "JORDI",
+  "text": "Si l'enllaç cau, la planta continua emetent i renovant certificats sola.",
+  "tts": "Si l'enllaç cau, la planta continua emetent i renovant certificats sola.",
+  "hyp": "Si l'enllaç cau, la planta continua emetent i renovant certificats sola.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 4.23
+ },
+ {
+  "who": "LAIA",
+  "text": "I hi ha una altra opció?",
+  "tts": "I hi ha una altra opció?",
+  "hyp": "I hi ha una altra opció?",
+  "score": 1.0,
+  "ok": true,
+  "seed": 53,
+  "dur": 1.51
+ },
+ {
+  "who": "JORDI",
+  "text": "La federació. Cada planta és el seu propi domini de confiança, amb la seva pròpia autoritat.",
+  "tts": "La federació. Cada planta és el seu propi domini de confiança, amb la seva pròpia autoritat.",
+  "hyp": "La federació. Cada planta és el seu propi domini de confiança, amb la seva pròpia autoritat.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 5.37
+ },
+ {
+  "who": "JORDI",
+  "text": "I el centre corporatiu i les plantes s'intercanvien els paquets de confiança.",
+  "tts": "I el centre corporatiu i les plantes s'intercanvien els paquets de confiança.",
+  "hyp": "i el centre corporatiu i les plantes s'intercanvien els paquets de confiança.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 4.34
+ },
+ {
+  "who": "JORDI",
+  "text": "Així, una planta compromesa no compromet les altres, i cada planta és autònoma.",
+  "tts": "Així, una planta compromesa no compromet les altres, i cada planta és autònoma.",
+  "hyp": "Així, una planta compromesa no compromet les altres, i cada planta és autònoma.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 4.52
+ },
+ {
+  "who": "JORDI",
+  "text": "A canvi, cal gestionar bé aquests intercanvis.",
+  "tts": "A canvi, cal gestionar bé aquests intercanvis.",
+  "hyp": "A canvi, cal gestionar bé aquests intercanvis.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.65
+ },
+ {
+  "who": "JORDI",
+  "text": "També es pot allargar una mica la durada dels certificats a la planta, però això és un compromís: més autonomia, però més temps útil si algú en roba un.",
+  "tts": "També es pot allargar una mica la durada dels certificats a la planta, però això és un compromís: més autonomia, però més temps útil si algú en roba un.",
+  "hyp": "També es pot allargar una mica la durada dels certificats a la planta, però això és un compromís. Més autonomia, però més temps útil si algú en roba un.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 8.73
+ },
+ {
+  "who": "LAIA",
+  "text": "I els serveis que travessen la DMZ entre OT i IT?",
+  "tts": "I els serveis que travessen la de ema zeta entre o te i i te?",
+  "hyp": "i els serveis que travessen la DMZ entre OT i IT.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 23,
+  "dur": 2.86
+ },
+ {
+  "who": "JORDI",
+  "text": "La DMZ és el lloc on les dues identitats es troben.",
+  "tts": "La de ema zeta és el lloc on les dues identitats es troben.",
+  "hyp": "La DMZ és el lloc on les dues identitats es troben.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 3.25
+ },
+ {
+  "who": "JORDI",
+  "text": "Jo hi posaria pocs serveis, amb identitats molt concretes: el servei que replica dades cap amunt, i prou.",
+  "tts": "Jo hi posaria pocs serveis, amb identitats molt concretes: el servei que replica dades cap amunt, i prou.",
+  "hyp": "Jo hi posaria pocs serveis amb identitats molt concretes, el servei que replica dades cap amunt i prou.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 6.07
+ },
+ {
+  "who": "JORDI",
+  "text": "I sempre amb connexions que surten de la zona més protegida cap a la menys protegida, no al revés.",
+  "tts": "I sempre amb connexions que surten de la zona més protegida cap a la menys protegida, no al revés.",
+  "hyp": "i sempre amb connexions que surten de la zona més protegida cap a la menys protegida, no al revés.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 5.5
+ },
+ {
+  "who": "LAIA",
+  "text": "Per acabar, recomanacions pràctiques per començar.",
+  "tts": "Per acabar, recomanacions pràctiques per començar.",
+  "hyp": "per acabar recomanacions pràctiques per començar.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.72
+ },
+ {
+  "who": "JORDI",
+  "text": "Primera: comença pel tram del gateway cap amunt, no pels PLC.",
+  "tts": "Primera: comença pel tram del [G EY1 T W EY2] cap amunt, no pels pe ela ce.",
+  "hyp": "Primera, comença pel tram del Gateway cap amunt, no pels PLC.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 4.16
+ },
+ {
+  "who": "JORDI",
+  "text": "Segona: defineix bé els noms dels SPIFFE ID abans de desplegar, amb la planta, la línia i la funció.",
+  "tts": "Segona: defineix bé els noms dels [S P IH1 F IY0] [AY1 D IY1] abans de desplegar, amb la planta, la línia i la funció.",
+  "hyp": "Segona, defineix bé els noms dels PIF i ID abans de desplegar, amb la planta, la línia i la funció.",
+  "score": 0.923,
+  "ok": true,
+  "seed": 11,
+  "dur": 6.85
+ },
+ {
+  "who": "JORDI",
+  "text": "Tercera: dissenya el cas de desconnexió des del primer dia, amb un servidor per planta o amb federació.",
+  "tts": "Tercera: dissenya el cas de desconnexió des del primer dia, amb un servidor per planta o amb federació.",
+  "hyp": "Tercera, dissenya el cas de desconexió des del primer dia, amb un servidor per planta o amb federació.",
+  "score": 0.944,
+  "ok": true,
+  "seed": 11,
+  "dur": 5.8
+ },
+ {
+  "who": "JORDI",
+  "text": "Quarta: separa identitat i autorització, i escriu les regles amb identitats.",
+  "tts": "Quarta: separa identitat i autorització, i escriu les regles amb identitats.",
+  "hyp": "Quarta, separa identitat i autorització i escriu les regles amb identitats.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 4.5
+ },
+ {
+  "who": "JORDI",
+  "text": "I cinquena: no oblidis la seguretat industrial de sempre al tram baix: segmentació, i els certificats propis d'OPC UA.",
+  "tts": "I cinquena: no oblidis la seguretat industrial de sempre al tram baix: segmentació, i els certificats propis d'o pe ce u a.",
+  "hyp": "I cinquena, no oblidis la seguretat industrial de sempre al tram baix, segmentació i els certificats propis d'OPCUA.",
+  "score": 0.923,
+  "ok": true,
+  "seed": 11,
+  "dur": 7.13
+ },
+ {
+  "who": "LAIA",
+  "text": "Un resum en una frase?",
+  "tts": "Un resum en una frase?",
+  "hyp": "Un resum en una frase.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.18
+ },
+ {
+  "who": "JORDI",
+  "text": "Que cada servei demostri qui és amb una identitat curta i automàtica, en lloc d'un secret que dura per sempre.",
+  "tts": "Que cada servei demostri qui és amb una identitat curta i automàtica, en lloc d'un secret que dura per sempre.",
+  "hyp": "Que cada servei demostri qui és amb una identitat curta i automàtica, en lloc d'un secret que dura per sempre.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 6.09
+ },
+ {
+  "who": "JORDI",
+  "text": "I que la planta pugui continuar sola quan s'apaga l'enllaç.",
+  "tts": "I que la planta pugui continuar sola quan s'apaga l'enllaç.",
+  "hyp": "i que la planta pugui continuar sola quan s'apaga l'enllaç.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 3.32
+ },
+ {
+  "who": "LAIA",
+  "text": "Perfecte. Moltes gràcies, Jordi.",
+  "tts": "Perfecte. Moltes gràcies, Jordi.",
+  "hyp": "Moltes gràcies, Jordi.",
+  "score": 0.857,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.11
+ },
+ {
+  "who": "JORDI",
+  "text": "A tu, Laia. Ha estat un plaer.",
+  "tts": "A tu, Laia. Ha estat un plaer.",
+  "hyp": "A tu, Laia, ha estat un plaer.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 23,
+  "dur": 1.72
+ },
+ {
+  "who": "LAIA",
+  "text": "I a vosaltres, gràcies per escoltar-nos.",
+  "tts": "I a vosaltres, gràcies per escoltar-nos.",
+  "hyp": "I a vosaltres, gràcies per escoltar-nos.",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 2.15
+ },
+ {
+  "who": "LAIA",
+  "text": "Fins al proper episodi.",
+  "tts": "Fins al proper episodi.",
+  "hyp": "Fins al proper episodi!",
+  "score": 1.0,
+  "ok": true,
+  "seed": 11,
+  "dur": 1.43
+ }
+]

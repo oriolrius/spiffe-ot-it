@@ -1,0 +1,47 @@
+# SPIFFE/SPIRE OT/IT PoC. One container = one "host". Nothing is configured at start:
+# every SPIRE step (tokens, bundles, entries) is done by hand with the steps/ scripts.
+name: spiffe-ot-it
+x-host: &host
+  image: spiffe-ot-it:base
+  init: true
+  cap_add: [SYS_PTRACE]   # unix workload attestor reads /proc/<pid>/exe of other users
+  volumes: ["./conf:/conf:ro", "./apps:/apps:ro"]
+services:
+  spire-central:          # IT data centre: root CA of trust domain fabrica.example
+    <<: *host
+    hostname: spire-central
+    networks: [it, wan]
+  spire-plant:            # Martorell plant: nested SPIRE server + its upstream agent
+    <<: *host
+    hostname: spire-plant
+    networks: [wan, plant]
+  broker:                 # plant MQTT broker (mosquitto)
+    <<: *host
+    hostname: broker
+    networks: [plant, wan]
+  gateway-l3:             # line 3 edge gateway: agent -> plant SPIRE server
+    <<: *host
+    hostname: gateway-l3
+    networks: [plant, ot]
+  gateway-l4:             # line 4 edge gateway: agent -> central SPIRE server (no local server)
+    <<: *host
+    hostname: gateway-l4
+    networks: [plant, ot, wan]
+  plc:                    # OPC UA PLC simulator (no SPIFFE: legacy device)
+    <<: *host
+    hostname: plc
+    networks: [ot]
+    command: ["python3", "/apps/plc_sim.py"]
+  historian:              # IT service that reads plant data
+    <<: *host
+    hostname: historian
+    networks: [it, wan]
+  attacker:               # laptop plugged into the plant network
+    <<: *host
+    hostname: attacker
+    networks: [plant]
+networks:
+  it:    {internal: true}
+  wan:   {internal: true}   # plant <-> data centre link (we cut it in step 11)
+  plant: {internal: true}
+  ot:    {internal: true}

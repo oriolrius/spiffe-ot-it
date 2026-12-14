@@ -1,0 +1,9 @@
+# Generated audio (big, rebuildable with podcast/<lang>/tts.py); not published for now
+podcast/**/cache/
+podcast/**/*.mp3
+podcast/tests/
+# Raw ChatGPT page (session bootstrap data); the extracted thread is in podcast/source/chatgpt-thread.md
+podcast/source/chatgpt-share.html
+# Blog drafts stay local until the author validates them
+blog/
+__pycache__/

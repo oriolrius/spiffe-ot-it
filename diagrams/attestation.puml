@@ -1,0 +1,35 @@
+@startuml attestation
+!include puml-theme-oriolrius.puml
+title Com un procés obté identitat i parla amb el broker
+actor "Operador" as op
+participant "SPIRE server\nde planta" as srv
+participant "SPIRE agent\n(gateway-l3)" as ag
+participant "collector\nuid 1001" as col
+participant "spiffe-helper" as hp
+queue "broker\nmosquitto" as mq
+
+== 1 · Atestació del node (una vegada) ==
+op -> srv : token generate -spiffeID …/node/martorell/gateway-l3
+op -> ag : copia bundle.pem + arrenca amb -joinToken
+ag -> srv : presenta el token (d'un sol ús)
+srv --> ag : SVID de l'agent + entrades que li toquen
+
+== 2 · Registre (la política) ==
+op -> srv : entry create -parentID …/gateway-l3\n-selector unix:uid:1001 -spiffeID …/linia3/collector-opcua
+
+== 3 · Atestació del workload (cada cop) ==
+hp -> ag : Workload API (socket Unix local)\n"qui soc?" — sense cap secret
+ag -> ag : el kernel diu: pid → uid 1001, binari
+ag --> hp : X.509-SVID (TTL 120 s) + clau + bundle
+hp -> col : escriu svid.pem / svid_key.pem / bundle.pem
+
+== 4 · mTLS i autorització ==
+col -> mq : TLS mutu amb l'SVID
+mq -> mq : verifica cadena contra el bundle\nCN=linia3-collector → ACL write linia3/#
+col -> col : verifica que la URI SAN del broker és\nspiffe:~//fabrica.example/martorell/mqtt-broker
+col -> mq : PUBLISH fabrica/martorell/linia3/telemetry
+
+== 5 · Rotació (a la meitat del TTL) ==
+ag --> hp : SVID nou
+hp -> col : fitxers nous → el collector reconnecta
+@enduml

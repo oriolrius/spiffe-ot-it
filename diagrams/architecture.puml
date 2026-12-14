@@ -1,0 +1,57 @@
+@startuml architecture
+!include puml-theme-oriolrius.puml
+title PoC SPIFFE/SPIRE OT/IT · trust domain fabrica.example
+left to right direction
+
+cloud "xarxa **wan**\n(enllaç planta ↔ CPD)" as wan
+
+node "CPD corporatiu (xarxa **it**)" as dc {
+  component "SPIRE server central\nCA arrel" as central
+  component "historian\nuid 1003\nspiffe://…/it/historian" as hist
+  database "datastore\nSQLite" as dbc
+}
+
+node "Planta Martorell (xarxa **plant**)" as plant {
+  node "spire-plant" as sp {
+    component "SPIRE agent upstream" as up
+    component "SPIRE server de planta\nCA intermèdia (nested)" as ps
+  }
+  node "broker" as br {
+    component "spire-agent" as abr
+    component "spiffe-helper" as hbr
+    queue "mosquitto :8883 mTLS\nACL per CN" as mq
+  }
+  node "gateway-l3" as g3 {
+    component "spire-agent" as a3
+    component "collector línia 3\nuid 1001" as c3
+    actor "intrús uid 1002" as intr
+  }
+  node "gateway-l4" as g4 {
+    component "spire-agent\n(contra el CPD)" as a4
+    component "collector línia 4\nuid 1001" as c4
+  }
+  actor "atacant\n(portàtil a la planta)" as att
+}
+
+node "Cel·la OT (xarxa **ot**)" as ot {
+  component "PLC simulat\nOPC UA :4840\nsense SPIFFE" as plc
+}
+
+central -- dbc
+up --> central : attesta (join token)
+ps --> up : Workload API\n→ CA intermèdia
+ps ..> central : via upstream
+abr --> ps
+a3 --> ps
+a4 --> wan
+wan --> central
+hist --> central
+c3 --> plc : OPC UA (segmentació)
+c4 --> plc
+c3 --> mq : MQTT mTLS
+c4 --> mq : MQTT mTLS
+hist --> wan
+wan --> mq : lectura (ACL read)
+att ..> mq : ✗ sense SVID
+intr ..> a3 : ✗ no identity issued
+@enduml

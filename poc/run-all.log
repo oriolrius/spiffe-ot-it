@@ -1,0 +1,425 @@
+
+━━ 00 · Start the plant and the data centre (nothing of SPIFFE yet)
+# 8 containers = 8 hosts; 4 networks: it, wan (plant<->data centre link), plant, ot
+ Network spiffe-ot-it_plant Creating 
+ Network spiffe-ot-it_wan Creating 
+ Network spiffe-ot-it_it Creating 
+ Network spiffe-ot-it_it Creating 
+ Network spiffe-ot-it_wan Creating 
+ Network spiffe-ot-it_plant Creating 
+ Network spiffe-ot-it_ot Creating 
+ Network spiffe-ot-it_ot Creating 
+ Network spiffe-ot-it_it Created 
+ Network spiffe-ot-it_it Created 
+ Network spiffe-ot-it_ot Created 
+ Network spiffe-ot-it_ot Created 
+ Container spiffe-ot-it-plc-1 Creating 
+ Network spiffe-ot-it_wan Created 
+ Network spiffe-ot-it_wan Created 
+ Container spiffe-ot-it-historian-1 Creating 
+ Container spiffe-ot-it-spire-central-1 Creating 
+ Container spiffe-ot-it-plc-1 Created 
+ Network spiffe-ot-it_plant Created 
+ Network spiffe-ot-it_plant Created 
+ Container spiffe-ot-it-broker-1 Creating 
+ Container spiffe-ot-it-gateway-l3-1 Creating 
+ Container spiffe-ot-it-attacker-1 Creating 
+ Container spiffe-ot-it-gateway-l4-1 Creating 
+ Container spiffe-ot-it-spire-plant-1 Creating 
+ Container spiffe-ot-it-spire-central-1 Created 
+ Container spiffe-ot-it-historian-1 Created 
+ Container spiffe-ot-it-attacker-1 Created 
+ Container spiffe-ot-it-gateway-l4-1 Created 
+ Container spiffe-ot-it-gateway-l3-1 Created 
+ Container spiffe-ot-it-spire-plant-1 Created 
+ Container spiffe-ot-it-broker-1 Created 
+ Container spiffe-ot-it-historian-1 Starting 
+ Container spiffe-ot-it-spire-plant-1 Starting 
+ Container spiffe-ot-it-plc-1 Starting 
+ Container spiffe-ot-it-broker-1 Starting 
+ Container spiffe-ot-it-gateway-l4-1 Starting 
+ Container spiffe-ot-it-gateway-l3-1 Starting 
+ Container spiffe-ot-it-spire-central-1 Starting 
+ Container spiffe-ot-it-attacker-1 Starting 
+ Container spiffe-ot-it-plc-1 Started 
+ Container spiffe-ot-it-broker-1 Started 
+ Container spiffe-ot-it-attacker-1 Started 
+ Container spiffe-ot-it-historian-1 Started 
+ Container spiffe-ot-it-spire-central-1 Started 
+ Container spiffe-ot-it-spire-plant-1 Started 
+ Container spiffe-ot-it-gateway-l3-1 Started 
+ Container spiffe-ot-it-gateway-l4-1 Started 
+# Legacy broker: one shared user/password for every gateway, plain TCP 1883
+[broker as root]$ mkdir -p /etc/mosquitto/listeners.d && cp /conf/listener-legacy.conf /etc/mosquitto/listeners.d/ \
+  && mosquitto_passwd -c -b /etc/mosquitto/passwd gateway Planta2019 && chown mosquitto /etc/mosquitto/passwd
+[broker as root]$ mosquitto -c /conf/mosquitto-base.conf  &> /var/log/mosquitto.log
+  ✅ PLC answers OPC UA on the ot network
+  ✅ broker listens on 1883
+[attacker as root]$ nc -z -w 2 plc 4840
+nc: getaddrinfo for host "plc" port 4840: Temporary failure in name resolution
+  ✅ attacker (plant network) cannot reach the PLC (segmentation)
+
+step OK
+
+━━ 01 · Before SPIFFE: static password in a file on the gateway
+[gateway-l3 as root]$ printf "MQTT_USER=gateway\nMQTT_PASSWORD=Planta2019\n" > /etc/collector.env && chmod 644 /etc/collector.env && cat /etc/collector.env
+MQTT_USER=gateway
+MQTT_PASSWORD=Planta2019
+[gateway-l3 as collector]$ python3 /apps/collector.py --line linia3 --mode password --user gateway --password Planta2019  &> /tmp/collector-legacy.log
+[gateway-l3 as root]$ tail -2 /tmp/collector-legacy.log
+16:35:47 published fabrica/martorell/linia3/telemetry {'Temperature': 62.96, 'Speed': 1222.7, 'Counter': 5}
+16:35:50 published fabrica/martorell/linia3/telemetry {'Temperature': 63.89, 'Speed': 1212.4, 'Counter': 8}
+# The same password was copied to 20 gateways, a wiki page and a laptop. The attacker has it:
+[attacker as root]$ python3 /apps/mqtt_probe.py --mode password --user gateway --password Planta2019 --sub "fabrica/martorell/#"
+OK   received fabrica/martorell/linia3/telemetry {"Temperature": 64.93, "Speed": 1200.0, "Counter": 11}
+  ✅ ATTACK WORKS: attacker reads line 3 data with the stolen password
+[attacker as root]$ python3 /apps/mqtt_probe.py --mode password --user gateway --password Planta2019 --pub fabrica/martorell/linia3/telemetry "{\"Temperature\": 999}"
+OK   PUBACK No matching subscribers
+  ✅ ATTACK WORKS: attacker injects a fake temperature for line 3
+# Nothing expires. Nothing says WHICH gateway sent a message. Rotating the password = touching every gateway.
+
+step OK
+
+━━ 02 · SPIRE server in the data centre (trust domain fabrica.example)
+[spire-central as root]$ cat /conf/server-central.conf
+server {
+  bind_address = "0.0.0.0"
+  bind_port = "8081"
+  trust_domain = "fabrica.example"
+  data_dir = "/var/lib/spire/server"
+  log_level = "INFO"
+  ca_ttl = "48h"
+  default_x509_svid_ttl = "1h"
+  ca_subject { country = ["ES"], organization = ["Fabrica Example"], common_name = "Fabrica root CA" }
+}
+plugins {
+  DataStore "sql" { plugin_data { database_type = "sqlite3", connection_string = "/var/lib/spire/server/datastore.sqlite3" } }
+  KeyManager "disk" { plugin_data { keys_path = "/var/lib/spire/server/keys.json" } }
+  NodeAttestor "join_token" { plugin_data {} }
+}
+[spire-central as root]$ spire-server run -config /conf/server-central.conf  &> /var/log/spire-server.log
+  ✅ central server healthy
+# The trust bundle = the root CA certificate(s) every workload uses to verify the others:
+[spire-central as root]$ spire-server bundle show | openssl x509 -noout -subject -enddate
+subject=C=ES, O=Fabrica Example, CN=Fabrica root CA, serialNumber=148923917542882486430928797425857003373
+notAfter=Dec 16 16:35:54 2026 GMT
+
+step OK
+
+━━ 03 · Plant SPIRE server (nested under the central one)
+# 1) The plant needs an identity in the data centre: a one-time join token for its upstream agent
+[spire-central as root]$ spire-server token generate -spiffeID spiffe://fabrica.example/node/martorell/spire-upstream -ttl 600
+    token: daa9347a-174c-42ca-bc5b-30b93e835ed7   (single use, 10 min: an operator types it on the plant server)
+# 2) Bootstrap trust: copy the root bundle to the plant BY HAND (USB, provisioning...)
+[spire-central as root]$ spire-server bundle show
+[spire-plant as root]$ mkdir -p /var/lib/spire
+[spire-plant as root]$ mkdir -p /etc/spire /run/spire/upstream-agent && sed 's/__NAME__/upstream-agent/;s/__SERVER__/spire-central/' /conf/agent.conf.tmpl > /etc/spire/upstream-agent.conf
+[spire-plant as root]$ spire-agent run -config /etc/spire/upstream-agent.conf -joinToken daa9347a-174c-42ca-bc5b-30b93e835ed7  &> /var/log/upstream-agent.log
+  ✅ upstream agent attested to the data centre
+# 3) Tell the central server: the process with uid 0 on that node is the plant SPIRE server, and it may act as a CA (-downstream)
+[spire-central as root]$ spire-server entry create -parentID spiffe://fabrica.example/node/martorell/spire-upstream   -spiffeID spiffe://fabrica.example/martorell/spire-server -selector unix:uid:0 -downstream
+Entry ID                : 927eac6d-0936-4f78-9b33-84d87fa3d4f1
+SPIFFE ID               : spiffe://fabrica.example/martorell/spire-server
+Parent ID               : spiffe://fabrica.example/node/martorell/spire-upstream
+Revision                : 0
+Downstream              : true
+X509-SVID TTL           : default
+JWT-SVID TTL            : default
+Selector                : unix:uid:0
+
+[spire-plant as root]$ spire-server run -config /conf/server-plant.conf  &> /var/log/spire-server.log
+  ✅ plant server healthy (got its intermediate CA from the data centre)
+# The plant bundle is the same root: one trust domain, two issuers
+[spire-plant as root]$ spire-server bundle show
+  ✅ plant bundle == central bundle
+[spire-plant as root]$ grep -i -m3 "upstream\|X509 CA" /var/log/spire-server.log | cut -c1-220
+time="2026-12-14T16:36:02Z" level=info msg="Configured plugin" external=false plugin_name=spire plugin_type=UpstreamAuthority reconfigurable=false subsystem_name=catalog
+time="2026-12-14T16:36:02Z" level=info msg="Plugin loaded" external=false plugin_name=spire plugin_type=UpstreamAuthority subsystem_name=catalog
+time="2026-12-14T16:36:02Z" level=info msg="X509 CA prepared" expiration="2026-12-15 04:36:02 +0000 UTC" issued_at="2026-12-14 16:36:02.351408039 +0000 UTC" local_authority_id=f48bd95ddc7c0b3bb087c6ed7c214fa556eb3c65 sel
+
+step OK
+
+━━ 04 · Install SPIRE agents (node attestation with join tokens)
+# gateway-l3 -> SPIRE server spire-plant
+[spire-plant as root]$ spire-server token generate -spiffeID spiffe://fabrica.example/node/martorell/gateway-l3 -ttl 600
+[spire-plant as root]$ spire-server bundle show
+[gateway-l3 as root]$ mkdir -p /var/lib/spire /etc/spire /run/spire/agent
+[gateway-l3 as root]$ sed 's/__NAME__/agent/;s/__SERVER__/spire-plant/' /conf/agent.conf.tmpl > /etc/spire/agent.conf
+[gateway-l3 as root]$ spire-agent run -config /etc/spire/agent.conf -joinToken fe02734f-91a5-47f2-97a5-390e9831aa63  &> /var/log/spire-agent.log
+  ✅ gateway-l3 agent attested
+# broker -> SPIRE server spire-plant
+[spire-plant as root]$ spire-server token generate -spiffeID spiffe://fabrica.example/node/martorell/broker -ttl 600
+[spire-plant as root]$ spire-server bundle show
+[broker as root]$ mkdir -p /var/lib/spire /etc/spire /run/spire/agent
+[broker as root]$ sed 's/__NAME__/agent/;s/__SERVER__/spire-plant/' /conf/agent.conf.tmpl > /etc/spire/agent.conf
+[broker as root]$ spire-agent run -config /etc/spire/agent.conf -joinToken 70a24452-a16e-4200-87df-b1d311603f26  &> /var/log/spire-agent.log
+  ✅ broker agent attested
+# gateway-l4 -> SPIRE server spire-central
+[spire-central as root]$ spire-server token generate -spiffeID spiffe://fabrica.example/node/martorell/gateway-l4 -ttl 600
+[spire-central as root]$ spire-server bundle show
+[gateway-l4 as root]$ mkdir -p /var/lib/spire /etc/spire /run/spire/agent
+[gateway-l4 as root]$ sed 's/__NAME__/agent/;s/__SERVER__/spire-central/' /conf/agent.conf.tmpl > /etc/spire/agent.conf
+[gateway-l4 as root]$ spire-agent run -config /etc/spire/agent.conf -joinToken 4d406cea-013a-4f41-ab23-5efafb70e9e3  &> /var/log/spire-agent.log
+  ✅ gateway-l4 agent attested
+# historian -> SPIRE server spire-central
+[spire-central as root]$ spire-server token generate -spiffeID spiffe://fabrica.example/node/martorell/historian -ttl 600
+[spire-central as root]$ spire-server bundle show
+[historian as root]$ mkdir -p /var/lib/spire /etc/spire /run/spire/agent
+[historian as root]$ sed 's/__NAME__/agent/;s/__SERVER__/spire-central/' /conf/agent.conf.tmpl > /etc/spire/agent.conf
+[historian as root]$ spire-agent run -config /etc/spire/agent.conf -joinToken 9371db16-f719-426a-8fcd-98179245c700  &> /var/log/spire-agent.log
+  ✅ historian agent attested
+[spire-plant as root]$ spire-server agent list | grep -E "SPIFFE ID|Expiration"
+SPIFFE ID         : spiffe://fabrica.example/spire/agent/join_token/fe02734f-91a5-47f2-97a5-390e9831aa63
+Expiration time   : 2026-12-14 17:36:05 +0000 UTC
+SPIFFE ID         : spiffe://fabrica.example/spire/agent/join_token/70a24452-a16e-4200-87df-b1d311603f26
+Expiration time   : 2026-12-14 17:36:06 +0000 UTC
+[spire-central as root]$ spire-server agent list | grep -E "SPIFFE ID|Expiration"
+SPIFFE ID         : spiffe://fabrica.example/spire/agent/join_token/daa9347a-174c-42ca-bc5b-30b93e835ed7
+Expiration time   : 2026-12-14 17:35:55 +0000 UTC
+SPIFFE ID         : spiffe://fabrica.example/spire/agent/join_token/4d406cea-013a-4f41-ab23-5efafb70e9e3
+Expiration time   : 2026-12-14 17:36:07 +0000 UTC
+SPIFFE ID         : spiffe://fabrica.example/spire/agent/join_token/9371db16-f719-426a-8fcd-98179245c700
+Expiration time   : 2026-12-14 17:36:08 +0000 UTC
+
+step OK
+
+━━ 05 · Registration entries (the policy: selectors -> SPIFFE ID)
+[spire-plant as root]$ spire-server entry create -parentID spiffe://fabrica.example/node/martorell/broker   -spiffeID spiffe://fabrica.example/martorell/mqtt-broker -selector unix:user:mosquitto -dns broker -x509SVIDTTL 300
+Entry ID                : 9ceb5092-14d1-4077-bc09-5490947357a5
+SPIFFE ID               : spiffe://fabrica.example/martorell/mqtt-broker
+Parent ID               : spiffe://fabrica.example/node/martorell/broker
+Revision                : 0
+X509-SVID TTL           : 300
+JWT-SVID TTL            : default
+Selector                : unix:user:mosquitto
+DNS name                : broker
+
+[spire-plant as root]$ spire-server entry create -parentID spiffe://fabrica.example/node/martorell/gateway-l3   -spiffeID spiffe://fabrica.example/martorell/linia3/collector-opcua -selector unix:uid:1001 -dns linia3-collector -x509SVIDTTL 120
+Entry ID                : c88e8c8a-daba-4562-94cf-858a99b4dd07
+SPIFFE ID               : spiffe://fabrica.example/martorell/linia3/collector-opcua
+Parent ID               : spiffe://fabrica.example/node/martorell/gateway-l3
+Revision                : 0
+X509-SVID TTL           : 120
+JWT-SVID TTL            : default
+Selector                : unix:uid:1001
+DNS name                : linia3-collector
+
+[spire-central as root]$ spire-server entry create -parentID spiffe://fabrica.example/node/martorell/gateway-l4   -spiffeID spiffe://fabrica.example/martorell/linia4/collector-opcua -selector unix:uid:1001 -dns linia4-collector -x509SVIDTTL 120
+Entry ID                : b7452b01-38a0-495c-8348-1fa08b892cd8
+SPIFFE ID               : spiffe://fabrica.example/martorell/linia4/collector-opcua
+Parent ID               : spiffe://fabrica.example/node/martorell/gateway-l4
+Revision                : 0
+X509-SVID TTL           : 120
+JWT-SVID TTL            : default
+Selector                : unix:uid:1001
+DNS name                : linia4-collector
+
+[spire-central as root]$ spire-server entry create -parentID spiffe://fabrica.example/node/martorell/historian   -spiffeID spiffe://fabrica.example/it/historian -selector unix:uid:1003 -dns historian-it -x509SVIDTTL 300
+Entry ID                : 1a0f06b4-181a-40d1-9372-2d70a683fd9c
+SPIFFE ID               : spiffe://fabrica.example/it/historian
+Parent ID               : spiffe://fabrica.example/node/martorell/historian
+Revision                : 0
+X509-SVID TTL           : 300
+JWT-SVID TTL            : default
+Selector                : unix:uid:1003
+DNS name                : historian-it
+
+# Agents pull new entries every few seconds
+  ✅ collector uid on gateway-l3 can fetch its SVID
+[gateway-l3 as collector]$ spire-agent api fetch x509 -socketPath /run/spire/agent/agent.sock | head -8
+Received 1 svid after 54.318248ms
+
+SPIFFE ID:		spiffe://fabrica.example/martorell/linia3/collector-opcua
+SVID Valid After:	2026-12-14 16:36:05 +0000 UTC
+SVID Valid Until:	2026-12-14 16:38:15 +0000 UTC
+Intermediate #1 Valid After:	2026-12-14 16:35:52 +0000 UTC
+Intermediate #1 Valid Until:	2026-12-15 04:36:02 +0000 UTC
+CA #1 Valid After:	2026-12-14 16:35:44 +0000 UTC
+
+step OK
+
+━━ 06 · Broker: X.509-SVID + mutual TLS listener on 8883
+[broker as root]$ mkdir -p /run/svid && chown mosquitto /run/svid && sed 's#__AGENT__#agent#;s#__DIR__#/run/svid#;s#__CMD__#cmd = "pkill"\ncmd_args = "-HUP -x mosquitto"#' /conf/helper.conf.tmpl > /etc/spiffe-helper.conf && cat /etc/spiffe-helper.conf
+agent_address = "/run/spire/agent/agent.sock"
+cert_dir = "/run/svid"
+svid_file_name = "svid.pem"
+svid_key_file_name = "svid_key.pem"
+svid_bundle_file_name = "bundle.pem"
+add_intermediates_to_bundle = false
+daemon_mode = true
+cmd = "pkill"
+cmd_args = "-HUP -x mosquitto"
+[broker as mosquitto]$ spiffe-helper -config /etc/spiffe-helper.conf  &> /tmp/spiffe-helper.log
+  ✅ broker SVID written to /run/svid
+[broker as root]$ /apps/svid_info.sh /run/svid/svid.pem
+    subject=C=US, O=SPIRE, CN=broker
+    issuer=C=ES, O=Fabrica Example, OU=DOWNSTREAM-1, CN=Fabrica root CA, serialNumber=148923917542882486430928797425857003373
+    serial=163900C8EB1FB3B20AA20987BA225292
+    notBefore=Dec 14 16:36:05 2026 GMT
+    notAfter=Dec 14 16:41:15 2026 GMT
+    X509v3 Subject Alternative Name: 
+        DNS:broker, URI:spiffe://fabrica.example/martorell/mqtt-broker
+    chain length: 2
+[broker as root]$ cp /conf/listener-mtls.conf /etc/mosquitto/listeners.d/ && pkill -x mosquitto; sleep 1
+[broker as root]$ mosquitto -c /conf/mosquitto-base.conf  &> /var/log/mosquitto.log
+  ✅ broker listens on 8883 (mTLS)
+
+step OK
+
+━━ 07 · Collectors and historian with SVIDs
+[gateway-l3 as root]$ pkill -f "collector.py --line linia3 --mode password"; rm -f /etc/collector.env; echo legacy collector stopped, password file deleted
+[gateway-l3 as root]$ mkdir -p /run/svid/collector && chown collector /run/svid/collector && chmod 700 /run/svid/collector && sed 's#__AGENT__#agent#;s#__DIR__#/run/svid/collector#;s#__CMD__##' /conf/helper.conf.tmpl > /etc/spiffe-helper-collector.conf
+[gateway-l3 as collector]$ spiffe-helper -config /etc/spiffe-helper-collector.conf  &> /tmp/helper-collector.log
+  ✅ gateway-l3: SVID files for collector
+[gateway-l3 as collector]$ python3 /apps/collector.py --line linia3 --mode mtls --certdir /run/svid/collector  &> /tmp/collector.log
+[gateway-l4 as root]$ mkdir -p /run/svid/collector && chown collector /run/svid/collector && chmod 700 /run/svid/collector && sed 's#__AGENT__#agent#;s#__DIR__#/run/svid/collector#;s#__CMD__##' /conf/helper.conf.tmpl > /etc/spiffe-helper-collector.conf
+[gateway-l4 as collector]$ spiffe-helper -config /etc/spiffe-helper-collector.conf  &> /tmp/helper-collector.log
+  ✅ gateway-l4: SVID files for collector
+[gateway-l4 as collector]$ python3 /apps/collector.py --line linia4 --mode mtls --certdir /run/svid/collector  &> /tmp/collector.log
+[historian as root]$ mkdir -p /run/svid/historian && chown historian /run/svid/historian && chmod 700 /run/svid/historian && sed 's#__AGENT__#agent#;s#__DIR__#/run/svid/historian#;s#__CMD__##' /conf/helper.conf.tmpl > /etc/spiffe-helper-historian.conf
+[historian as historian]$ spiffe-helper -config /etc/spiffe-helper-historian.conf  &> /tmp/helper-historian.log
+  ✅ historian: SVID files for historian
+[gateway-l3 as root]$ tail -3 /tmp/collector.log
+16:36:20 published fabrica/martorell/linia3/telemetry {'Temperature': 57.94, 'Speed': 1219.7, 'Counter': 38}
+16:36:23 published fabrica/martorell/linia3/telemetry {'Temperature': 56.79, 'Speed': 1227.3, 'Counter': 41}
+16:36:26 published fabrica/martorell/linia3/telemetry {'Temperature': 55.87, 'Speed': 1230.0, 'Counter': 44}
+[gateway-l3 as root]$ /apps/svid_info.sh /run/svid/collector/svid.pem
+    subject=C=US, O=SPIRE, CN=linia3-collector
+    issuer=C=ES, O=Fabrica Example, OU=DOWNSTREAM-1, CN=Fabrica root CA, serialNumber=148923917542882486430928797425857003373
+    serial=03101F0F6768434A77E3FB8FFAA09BD3
+    notBefore=Dec 14 16:36:05 2026 GMT
+    notAfter=Dec 14 16:38:15 2026 GMT
+    X509v3 Subject Alternative Name: 
+        DNS:linia3-collector, URI:spiffe://fabrica.example/martorell/linia3/collector-opcua
+    chain length: 2
+# Line 3 SVID chain = leaf + plant intermediate CA. Line 4 SVID = leaf signed by the central CA.
+[gateway-l4 as root]$ /apps/svid_info.sh /run/svid/collector/svid.pem
+    subject=C=US, O=SPIRE, CN=linia4-collector
+    issuer=C=ES, O=Fabrica Example, CN=Fabrica root CA, serialNumber=148923917542882486430928797425857003373
+    serial=E91CE45E1906873035F6F7AACFE46EC3
+    notBefore=Dec 14 16:36:01 2026 GMT
+    notAfter=Dec 14 16:38:11 2026 GMT
+    X509v3 Subject Alternative Name: 
+        DNS:linia4-collector, URI:spiffe://fabrica.example/martorell/linia4/collector-opcua
+    chain length: 1
+[historian as historian]$ python3 /apps/mqtt_probe.py --mode mtls --certdir /run/svid/historian --sub fabrica/martorell/linia3/telemetry
+OK   received fabrica/martorell/linia3/telemetry {"Temperature": 55.33, "Speed": 1227.3, "Counter": 47}
+  ✅ historian (IT) receives line 3 data over mTLS
+[historian as historian]$ python3 /apps/mqtt_probe.py --mode mtls --certdir /run/svid/historian --sub fabrica/martorell/linia4/telemetry
+OK   received fabrica/martorell/linia4/telemetry {"Temperature": 57.86, "Speed": 1199.9, "Counter": 96}
+  ✅ historian (IT) receives line 4 data over mTLS
+
+step OK
+
+━━ 08 · Attacks after SPIFFE + authorization rules
+[broker as root]$ rm /etc/mosquitto/listeners.d/listener-legacy.conf /etc/mosquitto/passwd && pkill -x mosquitto; sleep 1
+[broker as root]$ mosquitto -c /conf/mosquitto-base.conf  &> /var/log/mosquitto.log
+[attacker as root]$ python3 /apps/mqtt_probe.py --mode password --user gateway --password Planta2019 --sub "fabrica/#" --timeout 4
+FAIL ConnectionRefusedError: [Errno 111] Connection refused
+  ✅ stolen password: legacy port closed
+[attacker as root]$ python3 /apps/mqtt_probe.py --mode notls-cert --sub "fabrica/#" --timeout 4
+FAIL connection closed by the broker (Unspecified error)
+  ✅ TLS without client certificate is refused
+# An intruder process on the gateway itself (other uid) asks the agent for an identity:
+[gateway-l3 as intruder]$ spire-agent api fetch x509 -socketPath /run/spire/agent/agent.sock -timeout 5s
+rpc error: code = PermissionDenied desc = no identity issued
+  ✅ intruder (uid 1002) gets NO SVID from the Workload API
+[gateway-l3 as intruder]$ cat /run/svid/collector/svid_key.pem
+cat: /run/svid/collector/svid_key.pem: Permission denied
+  ✅ intruder cannot read the collector key file (0700 dir)
+# Authentication is not authorization: valid identities, forbidden actions
+[gateway-l3 as collector]$ python3 /apps/mqtt_probe.py --mode mtls --certdir /run/svid/collector --pub fabrica/martorell/linia4/telemetry "{\"fake\":1}"
+FAIL PUBACK Not authorized
+  ✅ line 3 collector cannot write line 4 topics
+[historian as historian]$ python3 /apps/mqtt_probe.py --mode mtls --certdir /run/svid/historian --pub fabrica/martorell/linia3/telemetry "{\"fake\":1}"
+FAIL PUBACK Not authorized
+  ✅ historian (read-only) cannot publish
+[gateway-l3 as collector]$ python3 /apps/mqtt_probe.py --mode mtls --certdir /run/svid/collector --pub fabrica/martorell/linia3/telemetry "{\"probe\":1}"
+OK   PUBACK No matching subscribers
+  ✅ line 3 collector can write its own topic
+
+step OK
+
+━━ 09 · Automatic rotation
+[gateway-l3 as root]$ openssl x509 -in /run/svid/collector/svid.pem -noout -serial
+[broker as root]$ openssl x509 -in /run/svid/svid.pem -noout -serial
+    collector serial=03101F0F6768434A77E3FB8FFAA09BD3 / broker serial=163900C8EB1FB3B20AA20987BA225292   (collector TTL 120 s, broker TTL 300 s)
+# Waiting for the rotation of both (max ~3 min)...
+  ✅ collector SVID rotated
+  ✅ broker SVID rotated
+# Does mosquitto serve the NEW certificate after spiffe-helper sent SIGHUP?
+[broker as root]$ openssl x509 -in /run/svid/svid.pem -noout -serial
+[historian as historian]$ openssl s_client -connect broker:8883 -cert /run/svid/historian/svid.pem -key /run/svid/historian/svid_key.pem -CAfile /run/svid/historian/bundle.pem </dev/null 2>/dev/null | openssl x509 -noout -serial
+    on disk: serial=DA654CCEA9F8AB6667BBDA09FC9CA6C2   served: serial=DA654CCEA9F8AB6667BBDA09FC9CA6C2
+  ✅ broker serves the rotated certificate
+[gateway-l3 as root]$ grep "my SVID" /tmp/collector.log | tail -3
+16:36:36 my SVID spiffe://fabrica.example/martorell/linia3/collector-opcua serial 3101f0f67684 expires 16:38:15
+16:37:06 my SVID spiffe://fabrica.example/martorell/linia3/collector-opcua serial 9946d447367a expires 16:39:04
+16:38:07 my SVID spiffe://fabrica.example/martorell/linia3/collector-opcua serial 3c36095ec839 expires 16:40:05
+[historian as historian]$ python3 /apps/mqtt_probe.py --mode mtls --certdir /run/svid/historian --sub fabrica/martorell/linia3/telemetry
+OK   received fabrica/martorell/linia3/telemetry {"Temperature": 62.86, "Speed": 1174.6, "Counter": 194}
+  ✅ data still flows after rotation
+
+step OK
+
+━━ 10 · Stolen SVID: works only until it expires
+[gateway-l3 as root]$ tar -C /run/svid -cf /tmp/stolen.tar collector
+[attacker as root]$ tar -C /tmp -xf /tmp/stolen.tar && /apps/svid_info.sh /tmp/collector/svid.pem | grep -E "notAfter|URI"
+    notAfter=Dec 14 16:40:55 2026 GMT
+        DNS:linia3-collector, URI:spiffe://fabrica.example/martorell/linia3/collector-opcua
+[attacker as root]$ python3 /apps/mqtt_probe.py --mode mtls --certdir /tmp/collector --pub fabrica/martorell/linia3/telemetry "{\"Temperature\":999}"
+OK   PUBACK No matching subscribers
+  ✅ ATTACK WORKS for now: attacker publishes as line 3 with the stolen SVID
+# Waiting until the stolen certificate expires (TTL 120 s)...
+[attacker as root]$ date -d "$(openssl x509 -in /tmp/collector/svid.pem -noout -enddate | cut -d= -f2)" +%s
+[attacker as root]$ python3 /apps/mqtt_probe.py --mode mtls --certdir /tmp/collector --pub fabrica/martorell/linia3/telemetry "{\"Temperature\":999}" --timeout 4
+FAIL connection closed by the broker (Unspecified error)
+  ✅ stolen SVID expired: broker refuses it
+[historian as historian]$ python3 /apps/mqtt_probe.py --mode mtls --certdir /run/svid/historian --sub fabrica/martorell/linia3/telemetry
+OK   received fabrica/martorell/linia3/telemetry {"Temperature": 62.36, "Speed": 1203.7, "Counter": 318}
+  ✅ the real collector goes on (it got a new SVID)
+
+step OK
+
+━━ 11 · WAN outage: plant cut from the data centre
+[gateway-l3 as root]$ openssl x509 -in /run/svid/collector/svid.pem -noout -serial
+# docker network disconnect wan spire-plant
+# docker network disconnect wan broker
+# docker network disconnect wan gateway-l4
+# Outage for 200 s (> line 4 SVID TTL of 120 s)
+[gateway-l3 as root]$ tail -2 /tmp/collector.log
+16:44:17 published fabrica/martorell/linia3/telemetry {'Temperature': 65.34, 'Speed': 1188.3, 'Counter': 514}
+16:44:20 published fabrica/martorell/linia3/telemetry {'Temperature': 65.57, 'Speed': 1200.9, 'Counter': 517}
+[gateway-l4 as root]$ tail -2 /tmp/collector.log
+16:44:21 my SVID spiffe://fabrica.example/martorell/linia4/collector-opcua serial 126984ce9acc expires 16:42:50
+16:44:21 broker is spiffe://fabrica.example/martorell/mqtt-broker (checked)
+[gateway-l3 as root]$ [ "$(openssl x509 -in /run/svid/collector/svid.pem -noout -serial)" != "serial=0A4CF7119A96270C0A9AEEE472DAE069" ] && openssl x509 -in /run/svid/collector/svid.pem -noout -checkend 30
+Certificate will not expire
+  ✅ line 3 still rotates during the outage (plant server signs locally)
+[gateway-l3 as root]$ tail -1 /tmp/collector.log | grep -q published
+  ✅ line 3 still publishes
+[gateway-l4 as root]$ ! openssl x509 -in /run/svid/collector/svid.pem -noout -checkend 0
+Certificate will expire
+  ✅ line 4 SVID has expired (its SPIRE server is in the data centre)
+[gateway-l4 as root]$ tail -1 /tmp/collector.log | grep -q ERROR
+  ✅ line 4 collector cannot publish any more
+[spire-plant as root]$ spire-server localauthority x509 show 2>/dev/null | head -12
+Active X.509 authority:
+  Authority ID: f48bd95ddc7c0b3bb087c6ed7c214fa556eb3c65
+  Expires at: 2026-12-15 04:36:02 +0000 UTC
+  Upstream authority Subject Key ID: f644c334a571be8773957a5cd197aa71638bacb9
+
+Prepared X.509 authority:
+  No prepared X.509 authority found
+
+Old X.509 authority:
+  No old X.509 authority found
+# The plant autonomy is bounded by its intermediate CA lifetime (ca_ttl 12h here)
+# docker network connect wan spire-plant
+# docker network connect wan broker
+# docker network connect wan gateway-l4
+  ✅ line 4 recovers on its own when the link is back
+
+step OK
+
+ALL STEPS OK

@@ -1,0 +1,21 @@
+@startuml outage
+!include puml-theme-oriolrius.puml
+title Tall de l'enllaç planta ↔ CPD
+participant "SPIRE central\n(CPD)" as c
+participant "SPIRE de planta" as p
+participant "línia 3\n(agent → planta)" as l3
+participant "línia 4\n(agent → CPD)" as l4
+queue "broker" as b
+
+== Enllaç tallat ==
+c -[#red]x p : sense connexió
+c -[#red]x l4 : sense connexió
+p -> l3 : SVID nou cada ~60 s\n(la CA intermèdia és a la planta)
+l3 -> b : publica ✔
+l4 -> l4 : l'SVID caduca (TTL 120 s)\nningú no el pot renovar
+l4 -[#red]x b : handshake refusat ✗
+note over p : autonomia limitada per la vida\nde la CA intermèdia (ca_ttl 12 h)
+== Enllaç restablert ==
+c -> l4 : SVID nou
+l4 -> b : publica ✔ (sense intervenció)
+@enduml
