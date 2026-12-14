@@ -1,3 +1,9 @@
+## v0.2.0 (2026-12-14)
+
+### Feat
+
+- **k8s**: same IT side on Kubernetes (k0s): SPIRE Helm chart, k8s_psat, ClusterSPIFFEID, CSI driver, scale and cleanup checks
+
 ## v0.1.0 (2026-12-14)
 
 ### Feat
